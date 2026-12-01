@@ -1,0 +1,15 @@
+{
+  "model_version": "phase7-v1-foundation",
+  "random_seed": 42,
+  "experiments": ["sentinel2", "sentinel1", "combined"],
+  "models": ["logistic_regression", "random_forest", "gradient_boosting"],
+  "spatial_validation": {
+    "method": "grouped_group_kfold",
+    "group_field": "spatial_partition",
+    "minimum_groups": 2
+  },
+  "supervised_training_enabled": false,
+  "require_reference_validation": true,
+  "positive_class": "mining_disturbance",
+  "uncertain_samples": "excluded"
+}

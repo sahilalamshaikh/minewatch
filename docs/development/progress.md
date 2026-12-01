@@ -61,6 +61,15 @@ Environment observed: Python 3.14.2, Node.js 24.22.2, npm 11.19.1, and Docker Co
 - Focused unit/integration tests: **20 passed**.
 - Complete blocker and implementation documentation is in the [Phase 6 preprocessing report](./phase6-preprocessing.md).
 
+## Phase 7 — comparative model foundation
+
+- Added a reference-observation loader with definitive/uncertain classes and provenance fields.
+- Added spatial partition, feature-matrix, baseline model, metric and model-serialization helpers.
+- Added a model configuration and explicit blocked model API status.
+- Added a supervised-training entry point that refuses execution without a mine AOI, actual raster features and verified reference data.
+- No model artifacts, sample counts or accuracy metrics were generated.
+- Complete implementation/blocker documentation is in the [Phase 7 modeling report](./phase7-modeling.md).
+
 ## Run instructions
 
 Use the platform-specific instructions in [setup.md](./setup.md). Configure local database credentials in ignored `.env` files before starting the services. No credentials or real mining records should be committed.

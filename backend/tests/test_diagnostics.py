@@ -24,3 +24,17 @@ def test_coverage_endpoint_reports_missing_file_explicitly(tmp_path, monkeypatch
     response = TestClient(app).get("/api/v1/diagnostics/coverage")
     assert response.status_code == 404
     assert "run scripts/verify_stac_coverage.py" in response.json()["detail"]
+
+
+def test_model_diagnostics_are_honest_without_reference_data(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        diagnostics,
+        "REFERENCE_PATH",
+        tmp_path / "validation",
+    )
+    response = TestClient(app).get("/api/v1/diagnostics/models")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["supervised_training"] is False
+    assert body["reported_metrics"] is None
+    assert body["reference_files"] == []

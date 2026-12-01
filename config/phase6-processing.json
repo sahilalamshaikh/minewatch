@@ -1,0 +1,28 @@
+{
+  "algorithm": "transparent_optical_radar_candidate",
+  "algorithm_version": "phase6-v1",
+  "sentinel2": {
+    "reflectance_scale": 10000,
+    "analysis_resolution_m": 20,
+    "excluded_scl_classes": [0, 1, 2, 3, 8, 9, 10, 11]
+  },
+  "sentinel1": {
+    "instrument_mode": "IW",
+    "required_polarizations": ["VV", "VH"],
+    "output_unit": "db",
+    "analysis_resolution_m": 20
+  },
+  "temporal": {
+    "window_months": 12
+  },
+  "candidate": {
+    "ndvi_reduction": -0.10,
+    "bsi_increase": 0.10,
+    "radar_change_db": 2.0,
+    "require_radar": false
+  },
+  "sensitivity": {
+    "ndvi_reduction": [-0.05, -0.10, -0.15, -0.20],
+    "bsi_increase": [0.05, 0.10, 0.15, 0.20]
+  }
+}

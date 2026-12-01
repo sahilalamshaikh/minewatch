@@ -1,0 +1,3203 @@
+{
+  "generated_at_utc": "2026-12-01T14:37:44.226010+00:00",
+  "coverage_scope": "Official administrative district polygons used as coarse screening AOIs; not mine locations, leases, or final research AOIs.",
+  "crs": "EPSG:4326",
+  "spatial_resolution": {
+    "sentinel1_sentinel2_common_grid_proposal": "20 m, per-site projected UTM grid",
+    "landsat_native_grid": "30 m; do not imply added detail by resampling to 20 m",
+    "dem": "Copernicus GLO-30, approximately 30 m"
+  },
+  "raster_alignment_proposal": "For each finalized site AOI, use one local projected UTM CRS and a 20 m grid for Sentinel-1/Sentinel-2 fusion, with a fixed snapped extent, origin, transform and pixel alignment across dates. Keep Landsat products at their 30 m native analytical scale; any common-resolution comparison must be explicit and cannot create finer Landsat information. Resampling choices are deferred until preprocessing.",
+  "spectral_indicator_definitions_for_later_processing": {
+    "NDVI": "(B08 - B04) / (B08 + B04), Sentinel-2 10 m bands",
+    "BSI": "((B11 + B04) - (B08 + B02)) / ((B11 + B04) + (B08 + B02)), 20 m SWIR grid",
+    "computed_in_this_phase": false
+  },
+  "collections": {
+    "sentinel1": "sentinel-1-grd",
+    "sentinel2": "sentinel-2-l2a",
+    "landsat": "landsat-c2-l2",
+    "dem": "cop-dem-glo-30"
+  },
+  "candidates": {
+    "noamundi_joda_barbil": {
+      "name": "Noamundi–Joda–Barbil screening region",
+      "screening_districts": [
+        "Pashchimi Singhbhum, Jharkhand",
+        "Kendujhar, Odisha"
+      ],
+      "aoi_geometry_type": "Polygon",
+      "aoi_area_km2_approx": 15510.67,
+      "screening_local_utm_crs": "EPSG:32645",
+      "proposed_sentinel1_sentinel2_grid_m": 20,
+      "proposed_landsat_analytical_resolution_m": 30,
+      "status": "screening_only_not_final_site_aoi",
+      "sensors": {
+        "sentinel1": {
+          "collection_id": "sentinel-1-grd",
+          "status": "queried",
+          "years": {
+            "2019": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "sentinel1",
+              "year": 2019,
+              "status": "queried",
+              "total_observations": 204,
+              "valid_observations": 204,
+              "unique_acquisition_days": 117,
+              "valid_acquisition_days": 117,
+              "monthly_total": {
+                "1": 18,
+                "2": 12,
+                "3": 16,
+                "4": 14,
+                "5": 12,
+                "6": 11,
+                "7": 14,
+                "8": 19,
+                "9": 20,
+                "10": 23,
+                "11": 23,
+                "12": 22
+              },
+              "monthly_valid": {
+                "1": 18,
+                "2": 12,
+                "3": 16,
+                "4": 14,
+                "5": 12,
+                "6": 11,
+                "7": 14,
+                "8": 19,
+                "9": 20,
+                "10": 23,
+                "11": 23,
+                "12": 22
+              },
+              "missing_months": [],
+              "longest_gap_days": 12,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 158,
+                "SENTINEL-1B": 46
+              },
+              "orbit_direction_counts": {
+                "ascending": 60,
+                "descending": 144
+              },
+              "polarization_counts": {
+                "VH": 204,
+                "VV": 204
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2020": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "sentinel1",
+              "year": 2020,
+              "status": "queried",
+              "total_observations": 189,
+              "valid_observations": 189,
+              "unique_acquisition_days": 96,
+              "valid_acquisition_days": 96,
+              "monthly_total": {
+                "1": 22,
+                "2": 14,
+                "3": 14,
+                "4": 16,
+                "5": 17,
+                "6": 16,
+                "7": 14,
+                "8": 18,
+                "9": 12,
+                "10": 16,
+                "11": 14,
+                "12": 16
+              },
+              "monthly_valid": {
+                "1": 22,
+                "2": 14,
+                "3": 14,
+                "4": 16,
+                "5": 17,
+                "6": 16,
+                "7": 14,
+                "8": 18,
+                "9": 12,
+                "10": 16,
+                "11": 14,
+                "12": 16
+              },
+              "missing_months": [],
+              "longest_gap_days": 10,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 178,
+                "SENTINEL-1B": 11
+              },
+              "orbit_direction_counts": {
+                "ascending": 63,
+                "descending": 126
+              },
+              "polarization_counts": {
+                "VH": 189,
+                "VV": 189
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2021": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "sentinel1",
+              "year": 2021,
+              "status": "queried",
+              "total_observations": 181,
+              "valid_observations": 181,
+              "unique_acquisition_days": 91,
+              "valid_acquisition_days": 91,
+              "monthly_total": {
+                "1": 16,
+                "2": 14,
+                "3": 14,
+                "4": 14,
+                "5": 17,
+                "6": 14,
+                "7": 16,
+                "8": 14,
+                "9": 16,
+                "10": 14,
+                "11": 18,
+                "12": 14
+              },
+              "monthly_valid": {
+                "1": 16,
+                "2": 14,
+                "3": 14,
+                "4": 14,
+                "5": 17,
+                "6": 14,
+                "7": 16,
+                "8": 14,
+                "9": 16,
+                "10": 14,
+                "11": 18,
+                "12": 14
+              },
+              "missing_months": [],
+              "longest_gap_days": 10,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 180,
+                "SENTINEL-1B": 1
+              },
+              "orbit_direction_counts": {
+                "ascending": 61,
+                "descending": 120
+              },
+              "polarization_counts": {
+                "VH": 181,
+                "VV": 181
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2022": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "sentinel1",
+              "year": 2022,
+              "status": "queried",
+              "total_observations": 186,
+              "valid_observations": 186,
+              "unique_acquisition_days": 86,
+              "valid_acquisition_days": 86,
+              "monthly_total": {
+                "1": 14,
+                "2": 12,
+                "3": 18,
+                "4": 14,
+                "5": 14,
+                "6": 12,
+                "7": 17,
+                "8": 18,
+                "9": 15,
+                "10": 14,
+                "11": 17,
+                "12": 21
+              },
+              "monthly_valid": {
+                "1": 14,
+                "2": 12,
+                "3": 18,
+                "4": 14,
+                "5": 14,
+                "6": 12,
+                "7": 17,
+                "8": 18,
+                "9": 15,
+                "10": 14,
+                "11": 17,
+                "12": 21
+              },
+              "missing_months": [],
+              "longest_gap_days": 12,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 186
+              },
+              "orbit_direction_counts": {
+                "ascending": 60,
+                "descending": 126
+              },
+              "polarization_counts": {
+                "VH": 186,
+                "VV": 186
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2023": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "sentinel1",
+              "year": 2023,
+              "status": "queried",
+              "total_observations": 188,
+              "valid_observations": 188,
+              "unique_acquisition_days": 80,
+              "valid_acquisition_days": 80,
+              "monthly_total": {
+                "1": 16,
+                "2": 12,
+                "3": 15,
+                "4": 19,
+                "5": 16,
+                "6": 17,
+                "7": 13,
+                "8": 14,
+                "9": 16,
+                "10": 17,
+                "11": 16,
+                "12": 17
+              },
+              "monthly_valid": {
+                "1": 16,
+                "2": 12,
+                "3": 15,
+                "4": 19,
+                "5": 16,
+                "6": 17,
+                "7": 13,
+                "8": 14,
+                "9": 16,
+                "10": 17,
+                "11": 16,
+                "12": 17
+              },
+              "missing_months": [],
+              "longest_gap_days": 12,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 188
+              },
+              "orbit_direction_counts": {
+                "ascending": 52,
+                "descending": 136
+              },
+              "polarization_counts": {
+                "VH": 188,
+                "VV": 188
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2024": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "sentinel1",
+              "year": 2024,
+              "status": "queried",
+              "total_observations": 181,
+              "valid_observations": 181,
+              "unique_acquisition_days": 80,
+              "valid_acquisition_days": 80,
+              "monthly_total": {
+                "1": 19,
+                "2": 5,
+                "3": 17,
+                "4": 10,
+                "5": 16,
+                "6": 14,
+                "7": 18,
+                "8": 18,
+                "9": 16,
+                "10": 18,
+                "11": 14,
+                "12": 16
+              },
+              "monthly_valid": {
+                "1": 19,
+                "2": 5,
+                "3": 17,
+                "4": 10,
+                "5": 16,
+                "6": 14,
+                "7": 18,
+                "8": 18,
+                "9": 16,
+                "10": 18,
+                "11": 14,
+                "12": 16
+              },
+              "missing_months": [],
+              "longest_gap_days": 21,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 181
+              },
+              "orbit_direction_counts": {
+                "ascending": 52,
+                "descending": 129
+              },
+              "polarization_counts": {
+                "VH": 181,
+                "VV": 181
+              },
+              "quality_rejections": {},
+              "failure": null
+            }
+          },
+          "item_count_all_years": 1129,
+          "cloud_and_metadata_screen_is_not_pixel_validation": true
+        },
+        "sentinel2": {
+          "collection_id": "sentinel-2-l2a",
+          "status": "queried",
+          "years": {
+            "2019": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "sentinel2",
+              "year": 2019,
+              "status": "queried",
+              "total_observations": 587,
+              "valid_observations": 444,
+              "unique_acquisition_days": 143,
+              "valid_acquisition_days": 118,
+              "monthly_total": {
+                "1": 48,
+                "2": 47,
+                "3": 60,
+                "4": 48,
+                "5": 49,
+                "6": 41,
+                "7": 48,
+                "8": 61,
+                "9": 41,
+                "10": 48,
+                "11": 47,
+                "12": 49
+              },
+              "monthly_valid": {
+                "1": 42,
+                "2": 45,
+                "3": 58,
+                "4": 48,
+                "5": 43,
+                "6": 25,
+                "7": 17,
+                "8": 17,
+                "9": 20,
+                "10": 41,
+                "11": 39,
+                "12": 49
+              },
+              "missing_months": [],
+              "longest_gap_days": 20,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 2.804,
+              "platform_counts": {
+                "Sentinel-2A": 293,
+                "Sentinel-2B": 294
+              },
+              "orbit_direction_counts": {
+                "descending": 587
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 143
+              },
+              "failure": null
+            },
+            "2020": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "sentinel2",
+              "year": 2020,
+              "status": "queried",
+              "total_observations": 591,
+              "valid_observations": 442,
+              "unique_acquisition_days": 144,
+              "valid_acquisition_days": 111,
+              "monthly_total": {
+                "1": 48,
+                "2": 48,
+                "3": 48,
+                "4": 48,
+                "5": 48,
+                "6": 48,
+                "7": 62,
+                "8": 49,
+                "9": 48,
+                "10": 48,
+                "11": 49,
+                "12": 47
+              },
+              "monthly_valid": {
+                "1": 37,
+                "2": 40,
+                "3": 46,
+                "4": 45,
+                "5": 39,
+                "6": 22,
+                "7": 34,
+                "8": 11,
+                "9": 35,
+                "10": 40,
+                "11": 48,
+                "12": 45
+              },
+              "missing_months": [],
+              "longest_gap_days": 15,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 6.616,
+              "platform_counts": {
+                "Sentinel-2A": 295,
+                "Sentinel-2B": 296
+              },
+              "orbit_direction_counts": {
+                "descending": 591
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 149
+              },
+              "failure": null
+            },
+            "2021": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "sentinel2",
+              "year": 2021,
+              "status": "queried",
+              "total_observations": 616,
+              "valid_observations": 458,
+              "unique_acquisition_days": 146,
+              "valid_acquisition_days": 117,
+              "monthly_total": {
+                "1": 48,
+                "2": 48,
+                "3": 51,
+                "4": 48,
+                "5": 51,
+                "6": 58,
+                "7": 58,
+                "8": 49,
+                "9": 48,
+                "10": 52,
+                "11": 48,
+                "12": 57
+              },
+              "monthly_valid": {
+                "1": 48,
+                "2": 48,
+                "3": 47,
+                "4": 43,
+                "5": 42,
+                "6": 31,
+                "7": 27,
+                "8": 25,
+                "9": 24,
+                "10": 34,
+                "11": 39,
+                "12": 50
+              },
+              "missing_months": [],
+              "longest_gap_days": 15,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 6.773,
+              "platform_counts": {
+                "Sentinel-2A": 308,
+                "Sentinel-2B": 308
+              },
+              "orbit_direction_counts": {
+                "descending": 616
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 158
+              },
+              "failure": null
+            },
+            "2022": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "sentinel2",
+              "year": 2022,
+              "status": "queried",
+              "total_observations": 776,
+              "valid_observations": 596,
+              "unique_acquisition_days": 143,
+              "valid_acquisition_days": 117,
+              "monthly_total": {
+                "1": 47,
+                "2": 69,
+                "3": 88,
+                "4": 81,
+                "5": 69,
+                "6": 55,
+                "7": 62,
+                "8": 79,
+                "9": 65,
+                "10": 76,
+                "11": 44,
+                "12": 41
+              },
+              "monthly_valid": {
+                "1": 38,
+                "2": 69,
+                "3": 88,
+                "4": 71,
+                "5": 64,
+                "6": 41,
+                "7": 5,
+                "8": 36,
+                "9": 37,
+                "10": 64,
+                "11": 44,
+                "12": 39
+              },
+              "missing_months": [],
+              "longest_gap_days": 15,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 5.635,
+              "platform_counts": {
+                "Sentinel-2A": 384,
+                "Sentinel-2B": 392
+              },
+              "orbit_direction_counts": {
+                "descending": 776
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 180
+              },
+              "failure": null
+            },
+            "2023": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "sentinel2",
+              "year": 2023,
+              "status": "queried",
+              "total_observations": 1003,
+              "valid_observations": 709,
+              "unique_acquisition_days": 143,
+              "valid_acquisition_days": 114,
+              "monthly_total": {
+                "1": 73,
+                "2": 67,
+                "3": 96,
+                "4": 100,
+                "5": 82,
+                "6": 96,
+                "7": 103,
+                "8": 81,
+                "9": 81,
+                "10": 78,
+                "11": 92,
+                "12": 54
+              },
+              "monthly_valid": {
+                "1": 67,
+                "2": 67,
+                "3": 94,
+                "4": 83,
+                "5": 70,
+                "6": 62,
+                "7": 28,
+                "8": 30,
+                "9": 21,
+                "10": 65,
+                "11": 87,
+                "12": 35
+              },
+              "missing_months": [],
+              "longest_gap_days": 20,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 4.621,
+              "platform_counts": {
+                "Sentinel-2A": 505,
+                "Sentinel-2B": 498
+              },
+              "orbit_direction_counts": {
+                "descending": 1003
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 294
+              },
+              "failure": null
+            },
+            "2024": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "sentinel2",
+              "year": 2024,
+              "status": "queried",
+              "total_observations": 591,
+              "valid_observations": 410,
+              "unique_acquisition_days": 141,
+              "valid_acquisition_days": 109,
+              "monthly_total": {
+                "1": 51,
+                "2": 58,
+                "3": 53,
+                "4": 49,
+                "5": 56,
+                "6": 51,
+                "7": 48,
+                "8": 49,
+                "9": 32,
+                "10": 48,
+                "11": 48,
+                "12": 48
+              },
+              "monthly_valid": {
+                "1": 42,
+                "2": 46,
+                "3": 48,
+                "4": 42,
+                "5": 35,
+                "6": 39,
+                "7": 12,
+                "8": 8,
+                "9": 22,
+                "10": 33,
+                "11": 44,
+                "12": 39
+              },
+              "missing_months": [],
+              "longest_gap_days": 30,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 12.303,
+              "platform_counts": {
+                "Sentinel-2A": 301,
+                "Sentinel-2B": 290
+              },
+              "orbit_direction_counts": {
+                "descending": 591
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 181
+              },
+              "failure": null
+            }
+          },
+          "item_count_all_years": 4164,
+          "cloud_and_metadata_screen_is_not_pixel_validation": true
+        },
+        "landsat": {
+          "collection_id": "landsat-c2-l2",
+          "status": "queried",
+          "years": {
+            "2019": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "landsat",
+              "year": 2019,
+              "status": "queried",
+              "total_observations": 184,
+              "valid_observations": 75,
+              "unique_acquisition_days": 92,
+              "valid_acquisition_days": 39,
+              "monthly_total": {
+                "1": 16,
+                "2": 12,
+                "3": 16,
+                "4": 16,
+                "5": 16,
+                "6": 16,
+                "7": 14,
+                "8": 14,
+                "9": 16,
+                "10": 16,
+                "11": 16,
+                "12": 16
+              },
+              "monthly_valid": {
+                "1": 7,
+                "2": 6,
+                "3": 8,
+                "4": 8,
+                "5": 8,
+                "6": 4,
+                "7": 4,
+                "8": 1,
+                "9": 6,
+                "10": 7,
+                "11": 8,
+                "12": 8
+              },
+              "missing_months": [],
+              "longest_gap_days": 32,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 11.91,
+              "platform_counts": {
+                "landsat-7": 92,
+                "landsat-8": 92
+              },
+              "orbit_direction_counts": {
+                "unknown": 184
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 30,
+                "platform_not_landsat_8_or_9": 92
+              },
+              "failure": null
+            },
+            "2020": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "landsat",
+              "year": 2020,
+              "status": "queried",
+              "total_observations": 178,
+              "valid_observations": 71,
+              "unique_acquisition_days": 89,
+              "valid_acquisition_days": 36,
+              "monthly_total": {
+                "1": 14,
+                "2": 14,
+                "3": 16,
+                "4": 16,
+                "5": 16,
+                "6": 12,
+                "7": 16,
+                "8": 16,
+                "9": 16,
+                "10": 16,
+                "11": 12,
+                "12": 14
+              },
+              "monthly_valid": {
+                "1": 8,
+                "2": 5,
+                "3": 8,
+                "4": 8,
+                "5": 8,
+                "6": 2,
+                "7": 6,
+                "8": 4,
+                "9": 6,
+                "10": 4,
+                "11": 6,
+                "12": 6
+              },
+              "missing_months": [],
+              "longest_gap_days": 25,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 17.22,
+              "platform_counts": {
+                "landsat-7": 90,
+                "landsat-8": 88
+              },
+              "orbit_direction_counts": {
+                "unknown": 178
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 31,
+                "platform_not_landsat_8_or_9": 90
+              },
+              "failure": null
+            },
+            "2021": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "landsat",
+              "year": 2021,
+              "status": "queried",
+              "total_observations": 185,
+              "valid_observations": 84,
+              "unique_acquisition_days": 91,
+              "valid_acquisition_days": 44,
+              "monthly_total": {
+                "1": 16,
+                "2": 16,
+                "3": 16,
+                "4": 12,
+                "5": 16,
+                "6": 16,
+                "7": 16,
+                "8": 16,
+                "9": 12,
+                "10": 16,
+                "11": 17,
+                "12": 16
+              },
+              "monthly_valid": {
+                "1": 8,
+                "2": 8,
+                "3": 8,
+                "4": 6,
+                "5": 6,
+                "6": 4,
+                "7": 2,
+                "8": 7,
+                "9": 2,
+                "10": 8,
+                "11": 11,
+                "12": 14
+              },
+              "missing_months": [],
+              "longest_gap_days": 25,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 8.895,
+              "platform_counts": {
+                "landsat-7": 82,
+                "landsat-8": 88,
+                "landsat-9": 15
+              },
+              "orbit_direction_counts": {
+                "unknown": 185
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 42,
+                "platform_not_landsat_8_or_9": 82
+              },
+              "failure": null
+            },
+            "2022": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "landsat",
+              "year": 2022,
+              "status": "queried",
+              "total_observations": 189,
+              "valid_observations": 135,
+              "unique_acquisition_days": 91,
+              "valid_acquisition_days": 72,
+              "monthly_total": {
+                "1": 16,
+                "2": 16,
+                "3": 13,
+                "4": 16,
+                "5": 22,
+                "6": 16,
+                "7": 20,
+                "8": 14,
+                "9": 11,
+                "10": 15,
+                "11": 15,
+                "12": 15
+              },
+              "monthly_valid": {
+                "1": 14,
+                "2": 12,
+                "3": 7,
+                "4": 14,
+                "5": 16,
+                "6": 15,
+                "7": 6,
+                "8": 3,
+                "9": 8,
+                "10": 10,
+                "11": 15,
+                "12": 15
+              },
+              "missing_months": [],
+              "longest_gap_days": 16,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 10.17,
+              "platform_counts": {
+                "landsat-7": 33,
+                "landsat-8": 78,
+                "landsat-9": 78
+              },
+              "orbit_direction_counts": {
+                "unknown": 189
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 29,
+                "platform_not_landsat_8_or_9": 33
+              },
+              "failure": null
+            },
+            "2023": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "landsat",
+              "year": 2023,
+              "status": "queried",
+              "total_observations": 262,
+              "valid_observations": 139,
+              "unique_acquisition_days": 118,
+              "valid_acquisition_days": 74,
+              "monthly_total": {
+                "1": 13,
+                "2": 16,
+                "3": 24,
+                "4": 23,
+                "5": 22,
+                "6": 25,
+                "7": 25,
+                "8": 21,
+                "9": 21,
+                "10": 28,
+                "11": 21,
+                "12": 23
+              },
+              "monthly_valid": {
+                "1": 13,
+                "2": 13,
+                "3": 12,
+                "4": 10,
+                "5": 14,
+                "6": 10,
+                "7": 9,
+                "8": 11,
+                "9": 7,
+                "10": 14,
+                "11": 10,
+                "12": 16
+              },
+              "missing_months": [],
+              "longest_gap_days": 16,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 11.84,
+              "platform_counts": {
+                "landsat-7": 89,
+                "landsat-8": 86,
+                "landsat-9": 87
+              },
+              "orbit_direction_counts": {
+                "unknown": 262
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 55,
+                "platform_not_landsat_8_or_9": 89
+              },
+              "failure": null
+            },
+            "2024": {
+              "candidate_id": "noamundi_joda_barbil",
+              "candidate_name": "Noamundi–Joda–Barbil screening region",
+              "sensor": "landsat",
+              "year": 2024,
+              "status": "queried",
+              "total_observations": 181,
+              "valid_observations": 135,
+              "unique_acquisition_days": 91,
+              "valid_acquisition_days": 73,
+              "monthly_total": {
+                "1": 16,
+                "2": 16,
+                "3": 16,
+                "4": 12,
+                "5": 16,
+                "6": 16,
+                "7": 16,
+                "8": 16,
+                "9": 14,
+                "10": 14,
+                "11": 16,
+                "12": 13
+              },
+              "monthly_valid": {
+                "1": 14,
+                "2": 16,
+                "3": 15,
+                "4": 10,
+                "5": 13,
+                "6": 10,
+                "7": 2,
+                "8": 8,
+                "9": 8,
+                "10": 11,
+                "11": 16,
+                "12": 12
+              },
+              "missing_months": [],
+              "longest_gap_days": 31,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 15.03,
+              "platform_counts": {
+                "landsat-8": 91,
+                "landsat-9": 90
+              },
+              "orbit_direction_counts": {
+                "unknown": 181
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 46
+              },
+              "failure": null
+            }
+          },
+          "item_count_all_years": 1179,
+          "cloud_and_metadata_screen_is_not_pixel_validation": true
+        }
+      }
+    },
+    "korba": {
+      "name": "Korba Coalfield screening region",
+      "screening_districts": [
+        "Korba, Chhattisgarh"
+      ],
+      "aoi_geometry_type": "Polygon",
+      "aoi_area_km2_approx": 6602.41,
+      "screening_local_utm_crs": "EPSG:32644",
+      "proposed_sentinel1_sentinel2_grid_m": 20,
+      "proposed_landsat_analytical_resolution_m": 30,
+      "status": "screening_only_not_final_site_aoi",
+      "sensors": {
+        "sentinel1": {
+          "collection_id": "sentinel-1-grd",
+          "status": "queried",
+          "years": {
+            "2019": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "sentinel1",
+              "year": 2019,
+              "status": "queried",
+              "total_observations": 135,
+              "valid_observations": 135,
+              "unique_acquisition_days": 74,
+              "valid_acquisition_days": 74,
+              "monthly_total": {
+                "1": 9,
+                "2": 6,
+                "3": 7,
+                "4": 8,
+                "5": 10,
+                "6": 7,
+                "7": 8,
+                "8": 8,
+                "9": 12,
+                "10": 20,
+                "11": 20,
+                "12": 20
+              },
+              "monthly_valid": {
+                "1": 9,
+                "2": 6,
+                "3": 7,
+                "4": 8,
+                "5": 10,
+                "6": 7,
+                "7": 8,
+                "8": 8,
+                "9": 12,
+                "10": 20,
+                "11": 20,
+                "12": 20
+              },
+              "missing_months": [],
+              "longest_gap_days": 12,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 103,
+                "SENTINEL-1B": 32
+              },
+              "orbit_direction_counts": {
+                "descending": 135
+              },
+              "polarization_counts": {
+                "VH": 135,
+                "VV": 135
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2020": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "sentinel1",
+              "year": 2020,
+              "status": "queried",
+              "total_observations": 73,
+              "valid_observations": 73,
+              "unique_acquisition_days": 58,
+              "valid_acquisition_days": 58,
+              "monthly_total": {
+                "1": 12,
+                "2": 10,
+                "3": 8,
+                "4": 5,
+                "5": 5,
+                "6": 6,
+                "7": 5,
+                "8": 5,
+                "9": 4,
+                "10": 5,
+                "11": 5,
+                "12": 3
+              },
+              "monthly_valid": {
+                "1": 12,
+                "2": 10,
+                "3": 8,
+                "4": 5,
+                "5": 5,
+                "6": 6,
+                "7": 5,
+                "8": 5,
+                "9": 4,
+                "10": 5,
+                "11": 5,
+                "12": 3
+              },
+              "missing_months": [],
+              "longest_gap_days": 12,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 69,
+                "SENTINEL-1B": 4
+              },
+              "orbit_direction_counts": {
+                "descending": 73
+              },
+              "polarization_counts": {
+                "VH": 73,
+                "VV": 73
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2021": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "sentinel1",
+              "year": 2021,
+              "status": "queried",
+              "total_observations": 58,
+              "valid_observations": 58,
+              "unique_acquisition_days": 58,
+              "valid_acquisition_days": 58,
+              "monthly_total": {
+                "1": 4,
+                "2": 5,
+                "3": 5,
+                "4": 5,
+                "5": 5,
+                "6": 5,
+                "7": 6,
+                "8": 4,
+                "9": 5,
+                "10": 4,
+                "11": 5,
+                "12": 5
+              },
+              "monthly_valid": {
+                "1": 4,
+                "2": 5,
+                "3": 5,
+                "4": 5,
+                "5": 5,
+                "6": 5,
+                "7": 6,
+                "8": 4,
+                "9": 5,
+                "10": 4,
+                "11": 5,
+                "12": 5
+              },
+              "missing_months": [],
+              "longest_gap_days": 12,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 58
+              },
+              "orbit_direction_counts": {
+                "descending": 58
+              },
+              "polarization_counts": {
+                "VH": 58,
+                "VV": 58
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2022": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "sentinel1",
+              "year": 2022,
+              "status": "queried",
+              "total_observations": 59,
+              "valid_observations": 59,
+              "unique_acquisition_days": 59,
+              "valid_acquisition_days": 59,
+              "monthly_total": {
+                "1": 5,
+                "2": 5,
+                "3": 5,
+                "4": 5,
+                "5": 5,
+                "6": 5,
+                "7": 5,
+                "8": 5,
+                "9": 4,
+                "10": 5,
+                "11": 5,
+                "12": 5
+              },
+              "monthly_valid": {
+                "1": 5,
+                "2": 5,
+                "3": 5,
+                "4": 5,
+                "5": 5,
+                "6": 5,
+                "7": 5,
+                "8": 5,
+                "9": 4,
+                "10": 5,
+                "11": 5,
+                "12": 5
+              },
+              "missing_months": [],
+              "longest_gap_days": 12,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 59
+              },
+              "orbit_direction_counts": {
+                "descending": 59
+              },
+              "polarization_counts": {
+                "VH": 59,
+                "VV": 59
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2023": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "sentinel1",
+              "year": 2023,
+              "status": "queried",
+              "total_observations": 57,
+              "valid_observations": 57,
+              "unique_acquisition_days": 57,
+              "valid_acquisition_days": 57,
+              "monthly_total": {
+                "1": 5,
+                "2": 5,
+                "3": 5,
+                "4": 5,
+                "5": 5,
+                "6": 5,
+                "7": 4,
+                "8": 5,
+                "9": 5,
+                "10": 5,
+                "11": 5,
+                "12": 3
+              },
+              "monthly_valid": {
+                "1": 5,
+                "2": 5,
+                "3": 5,
+                "4": 5,
+                "5": 5,
+                "6": 5,
+                "7": 4,
+                "8": 5,
+                "9": 5,
+                "10": 5,
+                "11": 5,
+                "12": 3
+              },
+              "missing_months": [],
+              "longest_gap_days": 12,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 57
+              },
+              "orbit_direction_counts": {
+                "descending": 57
+              },
+              "polarization_counts": {
+                "VH": 57,
+                "VV": 57
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2024": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "sentinel1",
+              "year": 2024,
+              "status": "queried",
+              "total_observations": 47,
+              "valid_observations": 47,
+              "unique_acquisition_days": 47,
+              "valid_acquisition_days": 47,
+              "monthly_total": {
+                "1": 4,
+                "2": 3,
+                "3": 2,
+                "4": 4,
+                "5": 4,
+                "6": 4,
+                "7": 5,
+                "8": 4,
+                "9": 3,
+                "10": 6,
+                "11": 4,
+                "12": 4
+              },
+              "monthly_valid": {
+                "1": 4,
+                "2": 3,
+                "3": 2,
+                "4": 4,
+                "5": 4,
+                "6": 4,
+                "7": 5,
+                "8": 4,
+                "9": 3,
+                "10": 6,
+                "11": 4,
+                "12": 4
+              },
+              "missing_months": [],
+              "longest_gap_days": 19,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 47
+              },
+              "orbit_direction_counts": {
+                "descending": 47
+              },
+              "polarization_counts": {
+                "VH": 47,
+                "VV": 47
+              },
+              "quality_rejections": {},
+              "failure": null
+            }
+          },
+          "item_count_all_years": 429,
+          "cloud_and_metadata_screen_is_not_pixel_validation": true
+        },
+        "sentinel2": {
+          "collection_id": "sentinel-2-l2a",
+          "status": "queried",
+          "years": {
+            "2019": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "sentinel2",
+              "year": 2019,
+              "status": "queried",
+              "total_observations": 292,
+              "valid_observations": 215,
+              "unique_acquisition_days": 73,
+              "valid_acquisition_days": 58,
+              "monthly_total": {
+                "1": 28,
+                "2": 20,
+                "3": 24,
+                "4": 24,
+                "5": 28,
+                "6": 24,
+                "7": 24,
+                "8": 24,
+                "9": 24,
+                "10": 24,
+                "11": 24,
+                "12": 24
+              },
+              "monthly_valid": {
+                "1": 24,
+                "2": 20,
+                "3": 24,
+                "4": 23,
+                "5": 28,
+                "6": 20,
+                "7": 7,
+                "8": 1,
+                "9": 8,
+                "10": 18,
+                "11": 24,
+                "12": 18
+              },
+              "missing_months": [],
+              "longest_gap_days": 40,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 4.514,
+              "platform_counts": {
+                "Sentinel-2A": 148,
+                "Sentinel-2B": 144
+              },
+              "orbit_direction_counts": {
+                "descending": 292
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 77
+              },
+              "failure": null
+            },
+            "2020": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "sentinel2",
+              "year": 2020,
+              "status": "queried",
+              "total_observations": 298,
+              "valid_observations": 194,
+              "unique_acquisition_days": 74,
+              "valid_acquisition_days": 56,
+              "monthly_total": {
+                "1": 28,
+                "2": 20,
+                "3": 28,
+                "4": 24,
+                "5": 25,
+                "6": 24,
+                "7": 26,
+                "8": 24,
+                "9": 23,
+                "10": 24,
+                "11": 24,
+                "12": 28
+              },
+              "monthly_valid": {
+                "1": 24,
+                "2": 16,
+                "3": 21,
+                "4": 24,
+                "5": 20,
+                "6": 8,
+                "7": 1,
+                "8": 1,
+                "9": 12,
+                "10": 20,
+                "11": 20,
+                "12": 27
+              },
+              "missing_months": [],
+              "longest_gap_days": 30,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 4.148,
+              "platform_counts": {
+                "Sentinel-2A": 148,
+                "Sentinel-2B": 150
+              },
+              "orbit_direction_counts": {
+                "descending": 298
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 104
+              },
+              "failure": null
+            },
+            "2021": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "sentinel2",
+              "year": 2021,
+              "status": "queried",
+              "total_observations": 281,
+              "valid_observations": 204,
+              "unique_acquisition_days": 73,
+              "valid_acquisition_days": 59,
+              "monthly_total": {
+                "1": 24,
+                "2": 21,
+                "3": 27,
+                "4": 24,
+                "5": 24,
+                "6": 24,
+                "7": 24,
+                "8": 24,
+                "9": 24,
+                "10": 18,
+                "11": 20,
+                "12": 27
+              },
+              "monthly_valid": {
+                "1": 24,
+                "2": 20,
+                "3": 27,
+                "4": 20,
+                "5": 14,
+                "6": 10,
+                "7": 4,
+                "8": 9,
+                "9": 14,
+                "10": 16,
+                "11": 19,
+                "12": 27
+              },
+              "missing_months": [],
+              "longest_gap_days": 25,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 2.167,
+              "platform_counts": {
+                "Sentinel-2A": 138,
+                "Sentinel-2B": 143
+              },
+              "orbit_direction_counts": {
+                "descending": 281
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 77
+              },
+              "failure": null
+            },
+            "2022": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "sentinel2",
+              "year": 2022,
+              "status": "queried",
+              "total_observations": 422,
+              "valid_observations": 324,
+              "unique_acquisition_days": 72,
+              "valid_acquisition_days": 65,
+              "monthly_total": {
+                "1": 20,
+                "2": 20,
+                "3": 51,
+                "4": 40,
+                "5": 32,
+                "6": 36,
+                "7": 32,
+                "8": 44,
+                "9": 48,
+                "10": 36,
+                "11": 35,
+                "12": 28
+              },
+              "monthly_valid": {
+                "1": 16,
+                "2": 19,
+                "3": 51,
+                "4": 40,
+                "5": 30,
+                "6": 23,
+                "7": 10,
+                "8": 16,
+                "9": 30,
+                "10": 28,
+                "11": 35,
+                "12": 26
+              },
+              "missing_months": [],
+              "longest_gap_days": 20,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 1.251,
+              "platform_counts": {
+                "Sentinel-2A": 202,
+                "Sentinel-2B": 220
+              },
+              "orbit_direction_counts": {
+                "descending": 422
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 98
+              },
+              "failure": null
+            },
+            "2023": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "sentinel2",
+              "year": 2023,
+              "status": "queried",
+              "total_observations": 484,
+              "valid_observations": 360,
+              "unique_acquisition_days": 73,
+              "valid_acquisition_days": 62,
+              "monthly_total": {
+                "1": 37,
+                "2": 33,
+                "3": 58,
+                "4": 46,
+                "5": 32,
+                "6": 47,
+                "7": 31,
+                "8": 46,
+                "9": 44,
+                "10": 34,
+                "11": 39,
+                "12": 37
+              },
+              "monthly_valid": {
+                "1": 34,
+                "2": 33,
+                "3": 48,
+                "4": 30,
+                "5": 32,
+                "6": 36,
+                "7": 14,
+                "8": 12,
+                "9": 26,
+                "10": 28,
+                "11": 39,
+                "12": 28
+              },
+              "missing_months": [],
+              "longest_gap_days": 15,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 5.632,
+              "platform_counts": {
+                "Sentinel-2A": 245,
+                "Sentinel-2B": 239
+              },
+              "orbit_direction_counts": {
+                "descending": 484
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 124
+              },
+              "failure": null
+            },
+            "2024": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "sentinel2",
+              "year": 2024,
+              "status": "queried",
+              "total_observations": 290,
+              "valid_observations": 208,
+              "unique_acquisition_days": 71,
+              "valid_acquisition_days": 57,
+              "monthly_total": {
+                "1": 24,
+                "2": 25,
+                "3": 24,
+                "4": 24,
+                "5": 24,
+                "6": 24,
+                "7": 25,
+                "8": 26,
+                "9": 20,
+                "10": 28,
+                "11": 26,
+                "12": 20
+              },
+              "monthly_valid": {
+                "1": 21,
+                "2": 24,
+                "3": 21,
+                "4": 24,
+                "5": 22,
+                "6": 16,
+                "7": 1,
+                "8": 6,
+                "9": 7,
+                "10": 27,
+                "11": 22,
+                "12": 17
+              },
+              "missing_months": [],
+              "longest_gap_days": 35,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 10.696,
+              "platform_counts": {
+                "Sentinel-2A": 150,
+                "Sentinel-2B": 140
+              },
+              "orbit_direction_counts": {
+                "descending": 290
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 82
+              },
+              "failure": null
+            }
+          },
+          "item_count_all_years": 2067,
+          "cloud_and_metadata_screen_is_not_pixel_validation": true
+        },
+        "landsat": {
+          "collection_id": "landsat-c2-l2",
+          "status": "queried",
+          "years": {
+            "2019": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "landsat",
+              "year": 2019,
+              "status": "queried",
+              "total_observations": 138,
+              "valid_observations": 38,
+              "unique_acquisition_days": 71,
+              "valid_acquisition_days": 22,
+              "monthly_total": {
+                "1": 12,
+                "2": 12,
+                "3": 10,
+                "4": 12,
+                "5": 11,
+                "6": 13,
+                "7": 12,
+                "8": 12,
+                "9": 10,
+                "10": 10,
+                "11": 12,
+                "12": 12
+              },
+              "monthly_valid": {
+                "1": 2,
+                "2": 4,
+                "3": 4,
+                "4": 3,
+                "5": 5,
+                "6": 5,
+                "7": 2,
+                "8": 1,
+                "9": 2,
+                "10": 2,
+                "11": 4,
+                "12": 4
+              },
+              "missing_months": [],
+              "longest_gap_days": 32,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 5.775,
+              "platform_counts": {
+                "landsat-7": 88,
+                "landsat-8": 50
+              },
+              "orbit_direction_counts": {
+                "unknown": 138
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 29,
+                "platform_not_landsat_8_or_9": 88
+              },
+              "failure": null
+            },
+            "2020": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "landsat",
+              "year": 2020,
+              "status": "queried",
+              "total_observations": 145,
+              "valid_observations": 43,
+              "unique_acquisition_days": 75,
+              "valid_acquisition_days": 26,
+              "monthly_total": {
+                "1": 12,
+                "2": 8,
+                "3": 13,
+                "4": 15,
+                "5": 13,
+                "6": 12,
+                "7": 12,
+                "8": 10,
+                "9": 12,
+                "10": 12,
+                "11": 12,
+                "12": 14
+              },
+              "monthly_valid": {
+                "1": 4,
+                "2": 2,
+                "3": 5,
+                "4": 7,
+                "5": 5,
+                "6": 1,
+                "7": 2,
+                "8": 3,
+                "9": 2,
+                "10": 3,
+                "11": 4,
+                "12": 5
+              },
+              "missing_months": [],
+              "longest_gap_days": 48,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 7.7,
+              "platform_counts": {
+                "landsat-7": 92,
+                "landsat-8": 53
+              },
+              "orbit_direction_counts": {
+                "unknown": 145
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 24,
+                "platform_not_landsat_8_or_9": 92
+              },
+              "failure": null
+            },
+            "2021": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "landsat",
+              "year": 2021,
+              "status": "queried",
+              "total_observations": 144,
+              "valid_observations": 53,
+              "unique_acquisition_days": 74,
+              "valid_acquisition_days": 29,
+              "monthly_total": {
+                "1": 10,
+                "2": 10,
+                "3": 13,
+                "4": 16,
+                "5": 13,
+                "6": 13,
+                "7": 12,
+                "8": 12,
+                "9": 12,
+                "10": 13,
+                "11": 13,
+                "12": 7
+              },
+              "monthly_valid": {
+                "1": 4,
+                "2": 2,
+                "3": 5,
+                "4": 8,
+                "5": 5,
+                "6": 4,
+                "7": 0,
+                "8": 2,
+                "9": 3,
+                "10": 5,
+                "11": 8,
+                "12": 7
+              },
+              "missing_months": [
+                7
+              ],
+              "longest_gap_days": 80,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 8.98,
+              "platform_counts": {
+                "landsat-7": 80,
+                "landsat-8": 53,
+                "landsat-9": 11
+              },
+              "orbit_direction_counts": {
+                "unknown": 144
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 31,
+                "platform_not_landsat_8_or_9": 80
+              },
+              "failure": null
+            },
+            "2022": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "landsat",
+              "year": 2022,
+              "status": "queried",
+              "total_observations": 151,
+              "valid_observations": 111,
+              "unique_acquisition_days": 79,
+              "valid_acquisition_days": 67,
+              "monthly_total": {
+                "1": 10,
+                "2": 15,
+                "3": 16,
+                "4": 11,
+                "5": 19,
+                "6": 13,
+                "7": 11,
+                "8": 12,
+                "9": 7,
+                "10": 15,
+                "11": 13,
+                "12": 9
+              },
+              "monthly_valid": {
+                "1": 8,
+                "2": 11,
+                "3": 8,
+                "4": 11,
+                "5": 13,
+                "6": 12,
+                "7": 4,
+                "8": 5,
+                "9": 6,
+                "10": 13,
+                "11": 11,
+                "12": 9
+              },
+              "missing_months": [],
+              "longest_gap_days": 24,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 9.74,
+              "platform_counts": {
+                "landsat-7": 31,
+                "landsat-8": 58,
+                "landsat-9": 62
+              },
+              "orbit_direction_counts": {
+                "unknown": 151
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 15,
+                "platform_not_landsat_8_or_9": 31
+              },
+              "failure": null
+            },
+            "2023": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "landsat",
+              "year": 2023,
+              "status": "queried",
+              "total_observations": 197,
+              "valid_observations": 112,
+              "unique_acquisition_days": 98,
+              "valid_acquisition_days": 64,
+              "monthly_total": {
+                "1": 12,
+                "2": 11,
+                "3": 18,
+                "4": 17,
+                "5": 21,
+                "6": 15,
+                "7": 15,
+                "8": 14,
+                "9": 17,
+                "10": 21,
+                "11": 17,
+                "12": 19
+              },
+              "monthly_valid": {
+                "1": 11,
+                "2": 11,
+                "3": 7,
+                "4": 11,
+                "5": 13,
+                "6": 7,
+                "7": 5,
+                "8": 3,
+                "9": 9,
+                "10": 13,
+                "11": 11,
+                "12": 11
+              },
+              "missing_months": [],
+              "longest_gap_days": 32,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 6.345,
+              "platform_counts": {
+                "landsat-7": 59,
+                "landsat-8": 64,
+                "landsat-9": 74
+              },
+              "orbit_direction_counts": {
+                "unknown": 197
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 31,
+                "platform_not_landsat_8_or_9": 59
+              },
+              "failure": null
+            },
+            "2024": {
+              "candidate_id": "korba",
+              "candidate_name": "Korba Coalfield screening region",
+              "sensor": "landsat",
+              "year": 2024,
+              "status": "queried",
+              "total_observations": 152,
+              "valid_observations": 124,
+              "unique_acquisition_days": 79,
+              "valid_acquisition_days": 70,
+              "monthly_total": {
+                "1": 12,
+                "2": 15,
+                "3": 14,
+                "4": 15,
+                "5": 14,
+                "6": 11,
+                "7": 15,
+                "8": 12,
+                "9": 10,
+                "10": 12,
+                "11": 10,
+                "12": 12
+              },
+              "monthly_valid": {
+                "1": 12,
+                "2": 14,
+                "3": 14,
+                "4": 13,
+                "5": 14,
+                "6": 10,
+                "7": 7,
+                "8": 2,
+                "9": 7,
+                "10": 11,
+                "11": 10,
+                "12": 10
+              },
+              "missing_months": [],
+              "longest_gap_days": 24,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 14.03,
+              "platform_counts": {
+                "landsat-8": 74,
+                "landsat-9": 78
+              },
+              "orbit_direction_counts": {
+                "unknown": 152
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 28
+              },
+              "failure": null
+            }
+          },
+          "item_count_all_years": 927,
+          "cloud_and_metadata_screen_is_not_pixel_validation": true
+        }
+      }
+    },
+    "sukinda": {
+      "name": "Sukinda Valley screening region",
+      "screening_districts": [
+        "Jajapur, Odisha"
+      ],
+      "aoi_geometry_type": "Polygon",
+      "aoi_area_km2_approx": 2952.08,
+      "screening_local_utm_crs": "EPSG:32645",
+      "proposed_sentinel1_sentinel2_grid_m": 20,
+      "proposed_landsat_analytical_resolution_m": 30,
+      "status": "screening_only_not_final_site_aoi",
+      "sensors": {
+        "sentinel1": {
+          "collection_id": "sentinel-1-grd",
+          "status": "queried",
+          "years": {
+            "2019": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "sentinel1",
+              "year": 2019,
+              "status": "queried",
+              "total_observations": 145,
+              "valid_observations": 145,
+              "unique_acquisition_days": 116,
+              "valid_acquisition_days": 116,
+              "monthly_total": {
+                "1": 12,
+                "2": 7,
+                "3": 11,
+                "4": 10,
+                "5": 11,
+                "6": 10,
+                "7": 10,
+                "8": 15,
+                "9": 13,
+                "10": 16,
+                "11": 15,
+                "12": 15
+              },
+              "monthly_valid": {
+                "1": 12,
+                "2": 7,
+                "3": 11,
+                "4": 10,
+                "5": 11,
+                "6": 10,
+                "7": 10,
+                "8": 15,
+                "9": 13,
+                "10": 16,
+                "11": 15,
+                "12": 15
+              },
+              "missing_months": [],
+              "longest_gap_days": 14,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 80,
+                "SENTINEL-1B": 65
+              },
+              "orbit_direction_counts": {
+                "ascending": 30,
+                "descending": 115
+              },
+              "polarization_counts": {
+                "VH": 145,
+                "VV": 145
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2020": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "sentinel1",
+              "year": 2020,
+              "status": "queried",
+              "total_observations": 98,
+              "valid_observations": 98,
+              "unique_acquisition_days": 96,
+              "valid_acquisition_days": 96,
+              "monthly_total": {
+                "1": 14,
+                "2": 7,
+                "3": 7,
+                "4": 8,
+                "5": 9,
+                "6": 8,
+                "7": 7,
+                "8": 9,
+                "9": 6,
+                "10": 8,
+                "11": 7,
+                "12": 8
+              },
+              "monthly_valid": {
+                "1": 14,
+                "2": 7,
+                "3": 7,
+                "4": 8,
+                "5": 9,
+                "6": 8,
+                "7": 7,
+                "8": 9,
+                "9": 6,
+                "10": 8,
+                "11": 7,
+                "12": 8
+              },
+              "missing_months": [],
+              "longest_gap_days": 10,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 89,
+                "SENTINEL-1B": 9
+              },
+              "orbit_direction_counts": {
+                "ascending": 31,
+                "descending": 67
+              },
+              "polarization_counts": {
+                "VH": 98,
+                "VV": 98
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2021": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "sentinel1",
+              "year": 2021,
+              "status": "queried",
+              "total_observations": 92,
+              "valid_observations": 92,
+              "unique_acquisition_days": 91,
+              "valid_acquisition_days": 91,
+              "monthly_total": {
+                "1": 8,
+                "2": 7,
+                "3": 7,
+                "4": 7,
+                "5": 10,
+                "6": 7,
+                "7": 8,
+                "8": 7,
+                "9": 8,
+                "10": 7,
+                "11": 9,
+                "12": 7
+              },
+              "monthly_valid": {
+                "1": 8,
+                "2": 7,
+                "3": 7,
+                "4": 7,
+                "5": 10,
+                "6": 7,
+                "7": 8,
+                "8": 7,
+                "9": 8,
+                "10": 7,
+                "11": 9,
+                "12": 7
+              },
+              "missing_months": [],
+              "longest_gap_days": 10,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 90,
+                "SENTINEL-1B": 2
+              },
+              "orbit_direction_counts": {
+                "ascending": 32,
+                "descending": 60
+              },
+              "polarization_counts": {
+                "VH": 92,
+                "VV": 92
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2022": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "sentinel1",
+              "year": 2022,
+              "status": "queried",
+              "total_observations": 100,
+              "valid_observations": 100,
+              "unique_acquisition_days": 86,
+              "valid_acquisition_days": 86,
+              "monthly_total": {
+                "1": 7,
+                "2": 6,
+                "3": 9,
+                "4": 7,
+                "5": 7,
+                "6": 6,
+                "7": 9,
+                "8": 10,
+                "9": 9,
+                "10": 8,
+                "11": 10,
+                "12": 12
+              },
+              "monthly_valid": {
+                "1": 7,
+                "2": 6,
+                "3": 9,
+                "4": 7,
+                "5": 7,
+                "6": 6,
+                "7": 9,
+                "8": 10,
+                "9": 9,
+                "10": 8,
+                "11": 10,
+                "12": 12
+              },
+              "missing_months": [],
+              "longest_gap_days": 12,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 100
+              },
+              "orbit_direction_counts": {
+                "ascending": 30,
+                "descending": 70
+              },
+              "polarization_counts": {
+                "VH": 100,
+                "VV": 100
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2023": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "sentinel1",
+              "year": 2023,
+              "status": "queried",
+              "total_observations": 108,
+              "valid_observations": 108,
+              "unique_acquisition_days": 80,
+              "valid_acquisition_days": 80,
+              "monthly_total": {
+                "1": 9,
+                "2": 7,
+                "3": 9,
+                "4": 11,
+                "5": 9,
+                "6": 10,
+                "7": 7,
+                "8": 8,
+                "9": 9,
+                "10": 10,
+                "11": 9,
+                "12": 10
+              },
+              "monthly_valid": {
+                "1": 9,
+                "2": 7,
+                "3": 9,
+                "4": 11,
+                "5": 9,
+                "6": 10,
+                "7": 7,
+                "8": 8,
+                "9": 9,
+                "10": 10,
+                "11": 9,
+                "12": 10
+              },
+              "missing_months": [],
+              "longest_gap_days": 12,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 108
+              },
+              "orbit_direction_counts": {
+                "ascending": 26,
+                "descending": 82
+              },
+              "polarization_counts": {
+                "VH": 108,
+                "VV": 108
+              },
+              "quality_rejections": {},
+              "failure": null
+            },
+            "2024": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "sentinel1",
+              "year": 2024,
+              "status": "queried",
+              "total_observations": 106,
+              "valid_observations": 106,
+              "unique_acquisition_days": 79,
+              "valid_acquisition_days": 79,
+              "monthly_total": {
+                "1": 11,
+                "2": 3,
+                "3": 10,
+                "4": 6,
+                "5": 10,
+                "6": 8,
+                "7": 11,
+                "8": 10,
+                "9": 10,
+                "10": 10,
+                "11": 8,
+                "12": 9
+              },
+              "monthly_valid": {
+                "1": 11,
+                "2": 3,
+                "3": 10,
+                "4": 6,
+                "5": 10,
+                "6": 8,
+                "7": 11,
+                "8": 10,
+                "9": 10,
+                "10": 10,
+                "11": 8,
+                "12": 9
+              },
+              "missing_months": [],
+              "longest_gap_days": 21,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": null,
+              "platform_counts": {
+                "SENTINEL-1A": 106
+              },
+              "orbit_direction_counts": {
+                "ascending": 28,
+                "descending": 78
+              },
+              "polarization_counts": {
+                "VH": 106,
+                "VV": 106
+              },
+              "quality_rejections": {},
+              "failure": null
+            }
+          },
+          "item_count_all_years": 649,
+          "cloud_and_metadata_screen_is_not_pixel_validation": true
+        },
+        "sentinel2": {
+          "collection_id": "sentinel-2-l2a",
+          "status": "queried",
+          "years": {
+            "2019": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "sentinel2",
+              "year": 2019,
+              "status": "queried",
+              "total_observations": 513,
+              "valid_observations": 386,
+              "unique_acquisition_days": 143,
+              "valid_acquisition_days": 117,
+              "monthly_total": {
+                "1": 42,
+                "2": 39,
+                "3": 52,
+                "4": 42,
+                "5": 42,
+                "6": 38,
+                "7": 42,
+                "8": 48,
+                "9": 38,
+                "10": 46,
+                "11": 39,
+                "12": 45
+              },
+              "monthly_valid": {
+                "1": 38,
+                "2": 39,
+                "3": 52,
+                "4": 42,
+                "5": 36,
+                "6": 22,
+                "7": 19,
+                "8": 7,
+                "9": 17,
+                "10": 40,
+                "11": 33,
+                "12": 41
+              },
+              "missing_months": [],
+              "longest_gap_days": 20,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 6.146,
+              "platform_counts": {
+                "Sentinel-2A": 260,
+                "Sentinel-2B": 253
+              },
+              "orbit_direction_counts": {
+                "descending": 513
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 127
+              },
+              "failure": null
+            },
+            "2020": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "sentinel2",
+              "year": 2020,
+              "status": "queried",
+              "total_observations": 516,
+              "valid_observations": 384,
+              "unique_acquisition_days": 144,
+              "valid_acquisition_days": 115,
+              "monthly_total": {
+                "1": 43,
+                "2": 42,
+                "3": 43,
+                "4": 42,
+                "5": 42,
+                "6": 42,
+                "7": 50,
+                "8": 43,
+                "9": 42,
+                "10": 42,
+                "11": 46,
+                "12": 39
+              },
+              "monthly_valid": {
+                "1": 37,
+                "2": 35,
+                "3": 43,
+                "4": 38,
+                "5": 32,
+                "6": 19,
+                "7": 25,
+                "8": 11,
+                "9": 31,
+                "10": 32,
+                "11": 43,
+                "12": 38
+              },
+              "missing_months": [],
+              "longest_gap_days": 18,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 13.268,
+              "platform_counts": {
+                "Sentinel-2A": 256,
+                "Sentinel-2B": 260
+              },
+              "orbit_direction_counts": {
+                "descending": 516
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 132
+              },
+              "failure": null
+            },
+            "2021": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "sentinel2",
+              "year": 2021,
+              "status": "queried",
+              "total_observations": 523,
+              "valid_observations": 367,
+              "unique_acquisition_days": 146,
+              "valid_acquisition_days": 115,
+              "monthly_total": {
+                "1": 42,
+                "2": 42,
+                "3": 42,
+                "4": 42,
+                "5": 42,
+                "6": 46,
+                "7": 46,
+                "8": 42,
+                "9": 42,
+                "10": 45,
+                "11": 42,
+                "12": 50
+              },
+              "monthly_valid": {
+                "1": 41,
+                "2": 42,
+                "3": 40,
+                "4": 38,
+                "5": 28,
+                "6": 22,
+                "7": 16,
+                "8": 25,
+                "9": 15,
+                "10": 28,
+                "11": 33,
+                "12": 39
+              },
+              "missing_months": [],
+              "longest_gap_days": 15,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 8.497,
+              "platform_counts": {
+                "Sentinel-2A": 267,
+                "Sentinel-2B": 256
+              },
+              "orbit_direction_counts": {
+                "descending": 523
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 156
+              },
+              "failure": null
+            },
+            "2022": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "sentinel2",
+              "year": 2022,
+              "status": "queried",
+              "total_observations": 654,
+              "valid_observations": 489,
+              "unique_acquisition_days": 143,
+              "valid_acquisition_days": 116,
+              "monthly_total": {
+                "1": 39,
+                "2": 63,
+                "3": 80,
+                "4": 61,
+                "5": 53,
+                "6": 46,
+                "7": 50,
+                "8": 67,
+                "9": 55,
+                "10": 59,
+                "11": 43,
+                "12": 38
+              },
+              "monthly_valid": {
+                "1": 30,
+                "2": 63,
+                "3": 80,
+                "4": 51,
+                "5": 42,
+                "6": 30,
+                "7": 12,
+                "8": 34,
+                "9": 26,
+                "10": 46,
+                "11": 40,
+                "12": 35
+              },
+              "missing_months": [],
+              "longest_gap_days": 15,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 10.412,
+              "platform_counts": {
+                "Sentinel-2A": 318,
+                "Sentinel-2B": 336
+              },
+              "orbit_direction_counts": {
+                "descending": 654
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 165
+              },
+              "failure": null
+            },
+            "2023": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "sentinel2",
+              "year": 2023,
+              "status": "queried",
+              "total_observations": 861,
+              "valid_observations": 624,
+              "unique_acquisition_days": 144,
+              "valid_acquisition_days": 119,
+              "monthly_total": {
+                "1": 67,
+                "2": 63,
+                "3": 84,
+                "4": 83,
+                "5": 64,
+                "6": 82,
+                "7": 88,
+                "8": 73,
+                "9": 74,
+                "10": 64,
+                "11": 71,
+                "12": 48
+              },
+              "monthly_valid": {
+                "1": 65,
+                "2": 62,
+                "3": 76,
+                "4": 76,
+                "5": 55,
+                "6": 46,
+                "7": 35,
+                "8": 32,
+                "9": 24,
+                "10": 53,
+                "11": 64,
+                "12": 36
+              },
+              "missing_months": [],
+              "longest_gap_days": 15,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 9.049,
+              "platform_counts": {
+                "Sentinel-2A": 447,
+                "Sentinel-2B": 414
+              },
+              "orbit_direction_counts": {
+                "descending": 861
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 237
+              },
+              "failure": null
+            },
+            "2024": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "sentinel2",
+              "year": 2024,
+              "status": "queried",
+              "total_observations": 507,
+              "valid_observations": 335,
+              "unique_acquisition_days": 141,
+              "valid_acquisition_days": 107,
+              "monthly_total": {
+                "1": 42,
+                "2": 49,
+                "3": 42,
+                "4": 42,
+                "5": 46,
+                "6": 48,
+                "7": 42,
+                "8": 45,
+                "9": 28,
+                "10": 42,
+                "11": 39,
+                "12": 42
+              },
+              "monthly_valid": {
+                "1": 33,
+                "2": 40,
+                "3": 34,
+                "4": 38,
+                "5": 32,
+                "6": 34,
+                "7": 11,
+                "8": 4,
+                "9": 18,
+                "10": 29,
+                "11": 29,
+                "12": 33
+              },
+              "missing_months": [],
+              "longest_gap_days": 30,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 16.39,
+              "platform_counts": {
+                "Sentinel-2A": 256,
+                "Sentinel-2B": 251
+              },
+              "orbit_direction_counts": {
+                "descending": 507
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 172
+              },
+              "failure": null
+            }
+          },
+          "item_count_all_years": 3574,
+          "cloud_and_metadata_screen_is_not_pixel_validation": true
+        },
+        "landsat": {
+          "collection_id": "landsat-c2-l2",
+          "status": "queried",
+          "years": {
+            "2019": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "landsat",
+              "year": 2019,
+              "status": "queried",
+              "total_observations": 184,
+              "valid_observations": 73,
+              "unique_acquisition_days": 92,
+              "valid_acquisition_days": 38,
+              "monthly_total": {
+                "1": 16,
+                "2": 12,
+                "3": 16,
+                "4": 16,
+                "5": 16,
+                "6": 16,
+                "7": 14,
+                "8": 14,
+                "9": 16,
+                "10": 16,
+                "11": 16,
+                "12": 16
+              },
+              "monthly_valid": {
+                "1": 7,
+                "2": 6,
+                "3": 8,
+                "4": 8,
+                "5": 8,
+                "6": 4,
+                "7": 4,
+                "8": 0,
+                "9": 5,
+                "10": 7,
+                "11": 8,
+                "12": 8
+              },
+              "missing_months": [
+                8
+              ],
+              "longest_gap_days": 41,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 13.15,
+              "platform_counts": {
+                "landsat-7": 92,
+                "landsat-8": 92
+              },
+              "orbit_direction_counts": {
+                "unknown": 184
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 33,
+                "platform_not_landsat_8_or_9": 92
+              },
+              "failure": null
+            },
+            "2020": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "landsat",
+              "year": 2020,
+              "status": "queried",
+              "total_observations": 178,
+              "valid_observations": 69,
+              "unique_acquisition_days": 89,
+              "valid_acquisition_days": 37,
+              "monthly_total": {
+                "1": 14,
+                "2": 14,
+                "3": 16,
+                "4": 16,
+                "5": 16,
+                "6": 12,
+                "7": 16,
+                "8": 16,
+                "9": 16,
+                "10": 16,
+                "11": 12,
+                "12": 14
+              },
+              "monthly_valid": {
+                "1": 8,
+                "2": 5,
+                "3": 7,
+                "4": 7,
+                "5": 8,
+                "6": 3,
+                "7": 6,
+                "8": 4,
+                "9": 6,
+                "10": 3,
+                "11": 6,
+                "12": 6
+              },
+              "missing_months": [],
+              "longest_gap_days": 25,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 17.22,
+              "platform_counts": {
+                "landsat-7": 90,
+                "landsat-8": 88
+              },
+              "orbit_direction_counts": {
+                "unknown": 178
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 31,
+                "platform_not_landsat_8_or_9": 90
+              },
+              "failure": null
+            },
+            "2021": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "landsat",
+              "year": 2021,
+              "status": "queried",
+              "total_observations": 182,
+              "valid_observations": 77,
+              "unique_acquisition_days": 90,
+              "valid_acquisition_days": 42,
+              "monthly_total": {
+                "1": 16,
+                "2": 16,
+                "3": 16,
+                "4": 12,
+                "5": 16,
+                "6": 16,
+                "7": 16,
+                "8": 16,
+                "9": 12,
+                "10": 14,
+                "11": 16,
+                "12": 16
+              },
+              "monthly_valid": {
+                "1": 8,
+                "2": 8,
+                "3": 8,
+                "4": 6,
+                "5": 6,
+                "6": 4,
+                "7": 2,
+                "8": 5,
+                "9": 2,
+                "10": 6,
+                "11": 9,
+                "12": 13
+              },
+              "missing_months": [],
+              "longest_gap_days": 25,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 9.76,
+              "platform_counts": {
+                "landsat-7": 82,
+                "landsat-8": 88,
+                "landsat-9": 12
+              },
+              "orbit_direction_counts": {
+                "unknown": 182
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 46,
+                "platform_not_landsat_8_or_9": 82
+              },
+              "failure": null
+            },
+            "2022": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "landsat",
+              "year": 2022,
+              "status": "queried",
+              "total_observations": 184,
+              "valid_observations": 136,
+              "unique_acquisition_days": 89,
+              "valid_acquisition_days": 73,
+              "monthly_total": {
+                "1": 16,
+                "2": 16,
+                "3": 13,
+                "4": 16,
+                "5": 19,
+                "6": 15,
+                "7": 18,
+                "8": 14,
+                "9": 11,
+                "10": 15,
+                "11": 16,
+                "12": 15
+              },
+              "monthly_valid": {
+                "1": 14,
+                "2": 12,
+                "3": 7,
+                "4": 14,
+                "5": 16,
+                "6": 13,
+                "7": 7,
+                "8": 4,
+                "9": 8,
+                "10": 10,
+                "11": 16,
+                "12": 15
+              },
+              "missing_months": [],
+              "longest_gap_days": 16,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 13.715,
+              "platform_counts": {
+                "landsat-7": 28,
+                "landsat-8": 77,
+                "landsat-9": 79
+              },
+              "orbit_direction_counts": {
+                "unknown": 184
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 28,
+                "platform_not_landsat_8_or_9": 28
+              },
+              "failure": null
+            },
+            "2023": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "landsat",
+              "year": 2023,
+              "status": "queried",
+              "total_observations": 229,
+              "valid_observations": 138,
+              "unique_acquisition_days": 111,
+              "valid_acquisition_days": 74,
+              "monthly_total": {
+                "1": 13,
+                "2": 14,
+                "3": 19,
+                "4": 19,
+                "5": 20,
+                "6": 22,
+                "7": 21,
+                "8": 21,
+                "9": 18,
+                "10": 23,
+                "11": 17,
+                "12": 22
+              },
+              "monthly_valid": {
+                "1": 13,
+                "2": 13,
+                "3": 12,
+                "4": 11,
+                "5": 14,
+                "6": 9,
+                "7": 10,
+                "8": 11,
+                "9": 6,
+                "10": 13,
+                "11": 10,
+                "12": 16
+              },
+              "missing_months": [],
+              "longest_gap_days": 15,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 14.765,
+              "platform_counts": {
+                "landsat-7": 56,
+                "landsat-8": 86,
+                "landsat-9": 87
+              },
+              "orbit_direction_counts": {
+                "unknown": 229
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 50,
+                "platform_not_landsat_8_or_9": 56
+              },
+              "failure": null
+            },
+            "2024": {
+              "candidate_id": "sukinda",
+              "candidate_name": "Sukinda Valley screening region",
+              "sensor": "landsat",
+              "year": 2024,
+              "status": "queried",
+              "total_observations": 182,
+              "valid_observations": 137,
+              "unique_acquisition_days": 92,
+              "valid_acquisition_days": 76,
+              "monthly_total": {
+                "1": 17,
+                "2": 16,
+                "3": 16,
+                "4": 12,
+                "5": 16,
+                "6": 16,
+                "7": 16,
+                "8": 16,
+                "9": 14,
+                "10": 14,
+                "11": 16,
+                "12": 13
+              },
+              "monthly_valid": {
+                "1": 15,
+                "2": 16,
+                "3": 15,
+                "4": 11,
+                "5": 13,
+                "6": 11,
+                "7": 3,
+                "8": 8,
+                "9": 8,
+                "10": 11,
+                "11": 16,
+                "12": 10
+              },
+              "missing_months": [],
+              "longest_gap_days": 23,
+              "catalog_footprint_union_pct": 100.0,
+              "median_cloud_cover_pct": 16.9,
+              "platform_counts": {
+                "landsat-7": 1,
+                "landsat-8": 91,
+                "landsat-9": 90
+              },
+              "orbit_direction_counts": {
+                "unknown": 182
+              },
+              "polarization_counts": {},
+              "quality_rejections": {
+                "cloud_cover_above_threshold": 44,
+                "platform_not_landsat_8_or_9": 1
+              },
+              "failure": null
+            }
+          },
+          "item_count_all_years": 1139,
+          "cloud_and_metadata_screen_is_not_pixel_validation": true
+        }
+      }
+    }
+  },
+  "ancillary_data": {
+    "copernicus_dem_glo_30": {
+      "status": "available",
+      "candidates": {
+        "noamundi_joda_barbil": {
+          "status": "catalogued",
+          "collection_id": "cop-dem-glo-30",
+          "tile_items_intersecting_aoi": 5,
+          "catalog_footprint_union_pct": 100.0,
+          "nominal_gsd_m": [
+            30
+          ],
+          "nodata_regions": "not assessed; DEM raster assets were not downloaded",
+          "asset_downloaded": false
+        },
+        "korba": {
+          "status": "catalogued",
+          "collection_id": "cop-dem-glo-30",
+          "tile_items_intersecting_aoi": 2,
+          "catalog_footprint_union_pct": 100.0,
+          "nominal_gsd_m": [
+            30
+          ],
+          "nodata_regions": "not assessed; DEM raster assets were not downloaded",
+          "asset_downloaded": false
+        },
+        "sukinda": {
+          "status": "catalogued",
+          "collection_id": "cop-dem-glo-30",
+          "tile_items_intersecting_aoi": 4,
+          "catalog_footprint_union_pct": 100.0,
+          "nominal_gsd_m": [
+            30
+          ],
+          "nodata_regions": "not assessed; DEM raster assets were not downloaded",
+          "asset_downloaded": false
+        }
+      }
+    },
+    "wdpa": {
+      "status": "not_in_planetary_computer_stac_catalog",
+      "note": "Protected-area boundaries must be obtained through the applicable Protected Planet/WDPA access route; they are contextual only and never substitute for mining-permission boundaries."
+    }
+  }
+}

@@ -1,0 +1,17 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+pydantic-settings>=2.7,<3
+sqlalchemy>=2.0,<3
+psycopg[binary]>=3.2,<4
+geoalchemy2>=0.17,<1
+alembic>=1.14,<2
+python-multipart>=0.0.20,<1
+shapely>=2.0,<3
+geopandas>=1.0,<2
+pyogrio>=0.10,<1
+pytest>=8.3,<9
+httpx>=0.28,<1
+rasterio>=1.4,<2
+scipy>=1.16,<2
+pystac-client>=0.9,<1
+planetary-computer>=1.0,<2

@@ -39,6 +39,7 @@ export const api = {
   reports: () => request<Array<Record<string, unknown>>>("/reports"),
   diagnostics: () => request<Record<string, unknown>>("/diagnostics"),
   coverageSummary: () => request<CoverageSummary>("/diagnostics/coverage"),
+  visualExplorer: () => request<Record<string, unknown>>("/diagnostics/visual-explorer"),
   saveManualBoundary: (payload: Record<string, unknown>) =>
     request<BoundaryRecord>("/boundaries/manual", {
       method: "POST",

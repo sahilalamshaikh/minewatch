@@ -1,0 +1,30 @@
+{
+  "phase": "9",
+  "registered_mining_boundary": false,
+  "official_permission_boundary": false,
+  "dem_raster": false,
+  "repeat_elevation_data": false,
+  "excavation_depth_estimatable": false,
+  "sentinel2_real_outputs": true,
+  "sentinel2_output_count": 18,
+  "sentinel2_crs": "EPSG:32645",
+  "sentinel2_resolution_m": 20,
+  "sentinel1_rtc_target_output": false,
+  "visual_layers": {
+    "satellite_rgb": "available_from_real_preview",
+    "ndvi": "available_from_real_preview",
+    "bsi": "available_from_real_preview",
+    "ndvi_change": "available_from_real_preview",
+    "bsi_change": "available_from_real_preview",
+    "3d_terrain": "unavailable",
+    "excavation_depth": "unavailable",
+    "permission_overlay": "unavailable"
+  },
+  "blockers": [
+    "Registered mine boundary",
+    "Official permission boundary",
+    "DEM or repeat elevation raster",
+    "Mine-AOI Sentinel-1 RTC coverage",
+    "Independent reference observations"
+  ]
+}

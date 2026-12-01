@@ -85,3 +85,37 @@ def test_phase7b1_status_keeps_final_aoi_unresolved(tmp_path, monkeypatch):
     assert body["status"] == "unresolved_final_aoi"
     assert body["final_study_aoi_selected"] is False
     assert body["phase7c_safe_to_resume"] is False
+
+
+def test_visual_explorer_reports_real_s2_and_unavailable_elevation(tmp_path, monkeypatch):
+    raster_dir = tmp_path / "phase6b"
+    raster_dir.mkdir()
+    (raster_dir / "phase6b_diagnostics.json").write_text(
+        json.dumps(
+            {
+                "sentinel2": {
+                    "before": {
+                        "acquired_at": "2024-01-02T04:52:11Z",
+                        "item_id": "before-real-item",
+                    },
+                    "after": {
+                        "acquired_at": "2024-12-27T04:52:21Z",
+                        "item_id": "after-real-item",
+                    },
+                }
+            }
+        )
+    )
+    preview_dir = raster_dir / "previews"
+    preview_dir.mkdir()
+    (preview_dir / "ndvi.png").write_bytes(b"real-preview-placeholder")
+    monkeypatch.setattr(diagnostics, "PHASE6B_OUTPUT_PATH", raster_dir)
+
+    response = TestClient(app).get("/api/v1/diagnostics/visual-explorer")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "partial_real_data"
+    assert body["satellite"]["available"] is True
+    assert body["terrain"]["available"] is False
+    assert body["excavation_depth"]["available"] is False
+    assert "suitable elevation evidence" in body["excavation_depth"]["status"]

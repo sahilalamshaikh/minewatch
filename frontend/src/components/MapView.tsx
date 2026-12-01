@@ -29,6 +29,7 @@ export function MapView({ boundaries, onPolygonReady, className = "" }: MapViewP
   const [boundaryLayerVisible, setBoundaryLayerVisible] = useState(true);
   const [draftLayerVisible, setDraftLayerVisible] = useState(true);
   const [coordinates, setCoordinates] = useState<[number, number][]>([]);
+  const [tileError, setTileError] = useState(false);
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -42,9 +43,9 @@ export function MapView({ boundaries, onPolygonReady, className = "" }: MapViewP
         sources: {
           osm: {
             type: "raster",
-            tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+            tiles: ["https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png"],
             tileSize: 256,
-            attribution: "© OpenStreetMap contributors",
+            attribution: "© OpenStreetMap contributors © CARTO",
           },
         },
         layers: [{ id: "osm", type: "raster", source: "osm" }],
@@ -52,6 +53,11 @@ export function MapView({ boundaries, onPolygonReady, className = "" }: MapViewP
       maxZoom: 18,
     });
     mapRef.current = map;
+    map.on("error", (event) => {
+      if (event.error && String(event.error).toLowerCase().includes("tile")) {
+        setTileError(true);
+      }
+    });
     map.addControl(new NavigationControl(), "top-right");
     map.addControl(new ScaleControl({ unit: "metric" }), "bottom-left");
     map.on("load", () => {
@@ -211,6 +217,11 @@ export function MapView({ boundaries, onPolygonReady, className = "" }: MapViewP
         <div className="layer-control">
           <label><input type="checkbox" checked={boundaryLayerVisible} onChange={(event) => setBoundaryLayerVisible(event.target.checked)} /> Boundary records</label>
           {onPolygonReady && <label><input type="checkbox" checked={draftLayerVisible} onChange={(event) => setDraftLayerVisible(event.target.checked)} /> Draft geometry</label>}
+        </div>
+      )}
+      {tileError && (
+        <div className="map-loading">
+          Basemap tile fetch failed. Boundary and data layers can remain unavailable until tile access succeeds.
         </div>
       )}
       {onPolygonReady && (

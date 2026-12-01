@@ -26,6 +26,7 @@ const navItems: Array<{ key: PageKey; label: string; section: string }> = [
   { key: "overview", label: "National overview", section: "Workspace" },
   { key: "sites", label: "Mining sites", section: "Workspace" },
   { key: "map", label: "Interactive map", section: "Explore" },
+  { key: "visual-explorer", label: "Mining Area Visual Explorer", section: "Explore" },
   { key: "boundaries", label: "Boundary management", section: "Records" },
   { key: "permissions", label: "Permissions", section: "Records" },
   { key: "monitoring", label: "Satellite monitoring", section: "Analysis" },
@@ -98,6 +99,7 @@ function App() {
           {page === "overview" && <OverviewPage onOpenMap={() => setPage("map")} />}
           {page === "sites" && <SitesPage />}
           {page === "map" && <InteractiveMapPage />}
+          {page === "visual-explorer" && <MiningAreaVisualExplorer />}
           {page === "boundaries" && <BoundariesPage />}
           {page === "permissions" && <PermissionsPage />}
           {page === "monitoring" && <MonitoringPage />}
@@ -179,6 +181,80 @@ function InteractiveMap({ compact = false, onPolygonReady }: { compact?: boolean
       {loading && <div className="map-loading">Loading boundary records…</div>}
       <MapView boundaries={data ?? []} onPolygonReady={onPolygonReady} className={compact ? "map-compact" : ""} />
     </div>
+  );
+}
+
+function MiningAreaVisualExplorer() {
+  const { data, error, loading, reload } = useResource<Record<string, unknown>>(api.visualExplorer);
+  const satellite = (data?.satellite as Record<string, unknown> | undefined);
+  const previews = Array.isArray(satellite?.previews) ? satellite.previews as string[] : [];
+  const [selectedLayer, setSelectedLayer] = useState("RGB before");
+
+  const previewName =
+    selectedLayer === "RGB before" ? "s2_before_rgb.png" :
+    selectedLayer === "RGB after" ? "s2_after_rgb.png" :
+    selectedLayer === "NDVI" ? "ndvi.png" :
+    selectedLayer === "BSI" ? "bsi.png" :
+    selectedLayer === "NDVI change" ? "ndvi_change.png" :
+    "bsi_change.png";
+
+  return (
+    <>
+      <PageTitle
+        eyebrow="GEOSPATIAL VISUALISER"
+        title="Mining Area Visual Explorer"
+        description="Real Phase 6B Sentinel-2 screening products. No mine boundary, DEM, repeat elevation or excavation-depth evidence is claimed."
+        action={<button className="button button-light" onClick={() => void reload()}>Refresh data status</button>}
+      />
+      {error && <ErrorBanner message={error} onRetry={() => void reload()} />}
+      {loading ? (
+        <section className="panel"><div className="empty-state"><strong>Loading real-data availability…</strong></div></section>
+      ) : (
+        <>
+          <div className="split-layout visual-explorer-layout">
+            <aside className="panel visual-layer-panel">
+              <div className="panel-heading"><div><h2>Available layers</h2><p>Source-controlled real products</p></div></div>
+              <button className={`visual-layer-button ${selectedLayer === "RGB before" ? "active" : ""}`} onClick={() => setSelectedLayer("RGB before")}>Sentinel-2 RGB · before</button>
+              <button className={`visual-layer-button ${selectedLayer === "RGB after" ? "active" : ""}`} onClick={() => setSelectedLayer("RGB after")}>Sentinel-2 RGB · after</button>
+              <button className={`visual-layer-button ${selectedLayer === "NDVI" ? "active" : ""}`} onClick={() => setSelectedLayer("NDVI")}>NDVI temporal composite</button>
+              <button className={`visual-layer-button ${selectedLayer === "BSI" ? "active" : ""}`} onClick={() => setSelectedLayer("BSI")}>BSI temporal composite</button>
+              <button className={`visual-layer-button ${selectedLayer === "NDVI change" ? "active" : ""}`} onClick={() => setSelectedLayer("NDVI change")}>NDVI change</button>
+              <button className={`visual-layer-button ${selectedLayer === "BSI change" ? "active" : ""}`} onClick={() => setSelectedLayer("BSI change")}>BSI change</button>
+              <div className="visual-unavailable"><strong>Terrain 3D</strong><p>Unavailable — no real DEM raster.</p></div>
+              <div className="visual-unavailable"><strong>Excavation depth</strong><p>Unavailable — no baseline and repeat elevation evidence.</p></div>
+              <div className="visual-unavailable"><strong>Permission overlay</strong><p>Unavailable — no verified mine boundary or permission.</p></div>
+            </aside>
+
+            <section className="panel visual-map-panel">
+              <div className="panel-heading">
+                <div><h2>{selectedLayer}</h2><p>EPSG:32645 · 20 m Phase 6B screening grid</p></div>
+              </div>
+              {previews.includes(previewName) ? (
+                <div className="visual-preview">
+                  <img src={`/phase9/previews/${previewName}`} alt={`Real ${selectedLayer} preview`} />
+                </div>
+              ) : (
+                <EmptyState title="Preview unavailable" description="No real preview asset is registered for this layer." />
+              )}
+            </section>
+
+            <aside className="panel visual-inspector">
+              <div className="panel-heading"><div><h2>Selected layer information</h2></div></div>
+              <dl>
+                <dt>Source</dt><dd>{String(satellite?.source ?? "Unavailable")}</dd>
+                <dt>Observation dates</dt>
+                <dd>{Array.isArray(satellite?.observation_dates) ? satellite.observation_dates.join(" · ") : "Unavailable"}</dd>
+                <dt>Site geometry</dt><dd>Administrative 5 km screening subset only</dd>
+                <dt>Mine boundary</dt><dd>Not registered</dd>
+                <dt>Terrain elevation</dt><dd>Unavailable</dd>
+                <dt>Excavation depth</dt><dd>Actual excavation depth cannot currently be estimated because suitable elevation evidence is unavailable.</dd>
+                <dt>Permission status</dt><dd>Awaiting independent verification</dd>
+              </dl>
+            </aside>
+          </div>
+        </>
+      )}
+    </>
   );
 }
 

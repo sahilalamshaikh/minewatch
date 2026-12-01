@@ -6,6 +6,7 @@ export type PageKey =
   | "permissions"
   | "monitoring"
   | "analytics"
+  | "visual-explorer"
   | "diagnostics"
   | "reports";
 

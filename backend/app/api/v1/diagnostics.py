@@ -12,6 +12,7 @@ PHASE6B_REPORT_PATH = Path(__file__).resolve().parents[4] / "data" / "processed"
 MODEL_CONFIG_PATH = Path(__file__).resolve().parents[4] / "config" / "phase7-modeling.json"
 REFERENCE_PATH = Path(__file__).resolve().parents[4] / "data" / "validation"
 AOI7B1_READINESS_PATH = Path(__file__).resolve().parents[4] / "reports" / "phase7b1" / "research_readiness.json"
+PHASE6B_OUTPUT_PATH = Path(__file__).resolve().parents[4] / "data" / "processed" / "phase6b"
 
 
 @router.get("")
@@ -101,6 +102,65 @@ def phase7b1_status():
         "independent_reference_count": report["independent_reference_count"],
         "phase7c_safe_to_resume": report["phase7c_safe_to_resume"],
         "existing_phase6b_preserved": report["existing_phase6b_preserved"],
+    }
+
+
+@router.get("/visual-explorer")
+def visual_explorer_readiness():
+    raster_dir = PHASE6B_OUTPUT_PATH
+    report_path = raster_dir / "phase6b_diagnostics.json"
+    if not report_path.is_file():
+        return {
+            "status": "unavailable",
+            "mine_boundary": "no_registered_mining_boundary",
+            "satellite": {"available": False},
+            "terrain": {"available": False, "reason": "No DEM raster is available"},
+            "excavation_depth": {
+                "available": False,
+                "status": "Actual excavation depth cannot currently be estimated because suitable elevation evidence is unavailable.",
+            },
+            "observation_dates": [],
+            "permission": {"available": False},
+        }
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    preview_dir = raster_dir / "previews"
+    previews = (
+        sorted(path.name for path in preview_dir.glob("*.png"))
+        if preview_dir.is_dir()
+        else []
+    )
+    before = report["sentinel2"]["before"]
+    after = report["sentinel2"]["after"]
+    return {
+        "status": "partial_real_data",
+        "mine_boundary": "no_registered_mining_boundary",
+        "satellite": {
+            "available": True,
+            "source": "Sentinel-2 L2A",
+            "crs": "EPSG:32645",
+            "resolution_m": 20,
+            "observation_dates": [before["acquired_at"], after["acquired_at"]],
+            "items": [before["item_id"], after["item_id"]],
+            "layers": {
+                "ndvi": ["before/ndvi.tif", "after/ndvi.tif", "ndvi_change.tif"],
+                "bsi": ["before/bsi.tif", "after/bsi.tif", "bsi_change.tif"],
+                "surface_reflectance": ["B02", "B03", "B04", "B08", "B11", "B12"],
+            },
+            "previews": previews,
+        },
+        "terrain": {
+            "available": False,
+            "reason": "No actual DEM or repeat elevation raster is available",
+        },
+        "excavation_depth": {
+            "available": False,
+            "status": "Actual excavation depth cannot currently be estimated because suitable elevation evidence is unavailable.",
+        },
+        "observation_dates": [before["acquired_at"], after["acquired_at"]],
+        "permission": {
+            "available": False,
+            "status": "No verified mine boundary or permission overlay is available",
+        },
     }
 
 

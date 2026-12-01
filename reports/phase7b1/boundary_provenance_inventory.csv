@@ -1,0 +1,5 @@
+record_id,candidate_id,boundary_source,original_identifier,geometry_available,crs,validity_start,validity_end,verification_status,missing_attributes
+none_noamundi,noamundi_mine,not_acquired,not_acquired,false,not_acquired,not_acquired,not_acquired,missing,executed lease polygon; lease ID; approval date; renewal/amendments
+none_gevra,gevra_mine,not_acquired,not_acquired,false,not_acquired,not_acquired,not_acquired,missing,lease/project polygon; lease ID; validity period; amendments
+none_kusmunda,kusmunda_mine,not_acquired,not_acquired,false,not_acquired,not_acquired,not_acquired,missing,lease/project polygon; lease ID; validity period; amendments
+none_sukinda,sukinda_chromite_complex,not_acquired,not_acquired,false,not_acquired,not_acquired,not_acquired,missing,mine lease polygon; lease ID; validity period; amendments

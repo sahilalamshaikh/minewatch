@@ -11,6 +11,7 @@ PROCESSING_CONFIG_PATH = Path(__file__).resolve().parents[4] / "config" / "phase
 PHASE6B_REPORT_PATH = Path(__file__).resolve().parents[4] / "data" / "processed" / "phase6b" / "phase6b_diagnostics.json"
 MODEL_CONFIG_PATH = Path(__file__).resolve().parents[4] / "config" / "phase7-modeling.json"
 REFERENCE_PATH = Path(__file__).resolve().parents[4] / "data" / "validation"
+AOI7B1_READINESS_PATH = Path(__file__).resolve().parents[4] / "reports" / "phase7b1" / "research_readiness.json"
 
 
 @router.get("")
@@ -83,6 +84,23 @@ def phase6b_status():
         "common_grid": report.get("common_grid"),
         "aoi_warning": report.get("aoi", {}).get("warning"),
         "generated_at_utc": report.get("generated_at_utc"),
+    }
+
+
+@router.get("/phase7b1")
+def phase7b1_status():
+    if not AOI7B1_READINESS_PATH.is_file():
+        return {"status": "not_available", "final_study_aoi_selected": False}
+    with AOI7B1_READINESS_PATH.open(encoding="utf-8") as file:
+        report = json.load(file)
+    return {
+        "status": "unresolved_final_aoi",
+        "final_study_aoi_selected": report["final_study_aoi_selected"],
+        "primary_research_site_recommended": report["primary_research_site_recommended"],
+        "boundary_record_count": report["boundary_record_count"],
+        "independent_reference_count": report["independent_reference_count"],
+        "phase7c_safe_to_resume": report["phase7c_safe_to_resume"],
+        "existing_phase6b_preserved": report["existing_phase6b_preserved"],
     }
 
 

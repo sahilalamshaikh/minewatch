@@ -1,0 +1,17 @@
+{
+  "status": "blocked_mine_geometry_missing",
+  "approved_mine_aoi_available": false,
+  "candidates": {
+    "noamundi_mine": {"rtc_intersection": null, "sentinel2_intersection": null, "temporal_pairs": null},
+    "gevra_mine": {"rtc_intersection": null, "sentinel2_intersection": null, "temporal_pairs": null},
+    "kusmunda_mine": {"rtc_intersection": null, "sentinel2_intersection": null, "temporal_pairs": null},
+    "sukinda_chromite_complex": {"rtc_intersection": null, "sentinel2_intersection": null, "temporal_pairs": null}
+  },
+  "existing_phase6b": {
+    "status": "preserved_screening_output",
+    "crs": "EPSG:32645",
+    "resolution_m": 20,
+    "regeneration_required_for_final_aoi": true
+  },
+  "supervised_training": false
+}

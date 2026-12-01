@@ -61,3 +61,27 @@ def test_phase6b_diagnostics_report_real_execution_without_false_s1_claim(tmp_pa
     assert body["real_raster_outputs"] is True
     assert body["sentinel2"] == "executed"
     assert body["sentinel1_rtc"] is False
+
+
+def test_phase7b1_status_keeps_final_aoi_unresolved(tmp_path, monkeypatch):
+    report_path = tmp_path / "research_readiness.json"
+    report_path.write_text(
+        json.dumps(
+            {
+                "final_study_aoi_selected": False,
+                "primary_research_site_recommended": False,
+                "boundary_record_count": 0,
+                "independent_reference_count": 0,
+                "phase7c_safe_to_resume": False,
+                "existing_phase6b_preserved": True,
+            }
+        )
+    )
+    monkeypatch.setattr(diagnostics, "AOI7B1_READINESS_PATH", report_path)
+
+    response = TestClient(app).get("/api/v1/diagnostics/phase7b1")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "unresolved_final_aoi"
+    assert body["final_study_aoi_selected"] is False
+    assert body["phase7c_safe_to_resume"] is False

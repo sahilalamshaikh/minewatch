@@ -10,7 +10,7 @@ import pandas as pd
 
 REFERENCE_CLASSES = {
     "mining_disturbance": 1,
-    "non_mining_disturbance": 2,
+    "other_surface_disturbance": 2,
     "stable": 3,
     "uncertain": 4,
 }

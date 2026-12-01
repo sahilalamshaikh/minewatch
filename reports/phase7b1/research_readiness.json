@@ -1,0 +1,17 @@
+{
+  "phase": "7B.1",
+  "specific_mine_inventory_created": true,
+  "boundary_record_count": 0,
+  "independent_reference_count": 0,
+  "final_study_aoi_selected": false,
+  "primary_research_site_recommended": false,
+  "existing_phase6b_preserved": true,
+  "phase7c_safe_to_resume": false,
+  "blockers": [
+    "Source-verified mine or operator polygon",
+    "Official permission boundary and validity history, if legally compared",
+    "Mine-AOI RTC/S2 intersection counts",
+    "Independent reference observations",
+    "Spatially disjoint training and test partitions"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "run_scope": "live 2019-2024 Planetary Computer sentinel-1-rtc catalog search",
+  "candidates": {
+    "noamundi_joda_barbil": {
+      "total_items": 1153,
+      "orbit_counts": {"ascending": 353, "descending": 800},
+      "relative_orbit_counts": {
+        "ascending": {"85": 351, "158": 2},
+        "descending": {"48": 361, "121": 439}
+      },
+      "polarizations": ["VV", "VH"],
+      "date_min": "2019-01-04",
+      "date_max": "2024-12-29",
+      "approved_aoi_footprint_check": "not_possible"
+    },
+    "korba": {
+      "total_items": 438,
+      "orbit_counts": {"ascending": 0, "descending": 438},
+      "relative_orbit_counts": {
+        "ascending": {},
+        "descending": {"19": 222, "92": 216}
+      },
+      "polarizations": ["VV", "VH"],
+      "date_min": "2019-01-02",
+      "date_max": "2024-12-30",
+      "approved_aoi_footprint_check": "not_possible"
+    },
+    "sukinda": {
+      "total_items": 664,
+      "orbit_counts": {"ascending": 179, "descending": 485},
+      "relative_orbit_counts": {
+        "ascending": {"85": 176, "158": 3},
+        "descending": {"48": 224, "121": 261}
+      },
+      "polarizations": ["VV", "VH"],
+      "date_min": "2019-01-04",
+      "date_max": "2024-12-29",
+      "approved_aoi_footprint_check": "not_possible"
+    }
+  },
+  "existing_phase6b_subset": {
+    "candidate": "noamundi_joda_barbil",
+    "geometry_status": "derived_administrative_screening_subset",
+    "target_crs": "EPSG:32645",
+    "compatible_coverage": false,
+    "checked_orbit": "descending relative orbit 48",
+    "result": "No checked RTC VV/VH footprint covers the 505x505 20 m grid",
+    "sentinel1_outputs": "not_generated"
+  },
+  "unverified_claim": "No candidate is scientifically finalized.",
+  "supervised_training": false
+}

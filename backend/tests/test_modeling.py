@@ -52,26 +52,34 @@ def test_reference_loader_excludes_uncertain_samples(tmp_path):
         [
             {
                 "sample_id": "ref-001",
+                "site": "Noamundi",
                 "spatial_partition": "mine-a",
                 "class_name": "mining_disturbance",
                 "observation_date": "2020-01-01",
-                "source": "verified-source",
+                "comparison_date": "2019-01-01",
+                "evidence_source": "google_earth_historical_imagery",
+                "source_imagery_date": "2020-01-01",
                 "confidence": "high",
                 "reviewer": "reviewer-a",
                 "evidence": "independent interpretation",
                 "verification_status": "independently_verified",
+                "reviewer_notes": "reviewed without field verification",
                 "geometry": Point(85.0, 22.0),
             },
             {
                 "sample_id": "ref-002",
+                "site": "Noamundi",
                 "spatial_partition": "mine-b",
                 "class_name": "uncertain",
                 "observation_date": "2020-01-01",
-                "source": "verified-source",
+                "comparison_date": "",
+                "evidence_source": "google_earth_historical_imagery",
+                "source_imagery_date": "2020-01-01",
                 "confidence": "low",
                 "reviewer": "reviewer-a",
                 "evidence": "insufficient evidence",
                 "verification_status": "reviewed",
+                "reviewer_notes": "insufficient evidence",
                 "geometry": Point(85.1, 22.1),
             },
         ],
@@ -83,3 +91,77 @@ def test_reference_loader_excludes_uncertain_samples(tmp_path):
     loaded = load_reference_observations(path)
     assert len(loaded) == 1
     assert loaded.iloc[0]["class_name"] == "mining_disturbance"
+
+
+def test_reference_loader_rejects_unverified_definitive_label(tmp_path):
+    frame = gpd.GeoDataFrame(
+        [
+            {
+                "sample_id": "ref-003",
+                "site": "Korba",
+                "spatial_partition": "sector-a",
+                "class_name": "stable",
+                "observation_date": "2022-01-01",
+                "comparison_date": "",
+                "evidence_source": "google_earth_historical_imagery",
+                "source_imagery_date": "2022-01-01",
+                "confidence": "medium",
+                "reviewer": "reviewer-a",
+                "evidence": "historical interpretation",
+                "verification_status": "reviewed",
+                "reviewer_notes": "not independent verification",
+                "geometry": Point(82.0, 22.0),
+            }
+        ],
+        geometry="geometry",
+        crs="EPSG:4326",
+    )
+    path = tmp_path / "unverified.geojson"
+    frame.to_file(path, driver="GeoJSON")
+    loaded = load_reference_observations(path)
+    assert loaded.empty
+
+
+def test_reference_loader_rejects_duplicate_sample_ids(tmp_path):
+    frame = gpd.GeoDataFrame(
+        [
+            {
+                "sample_id": "duplicate",
+                "site": "Sukinda",
+                "spatial_partition": "sector-a",
+                "class_name": "stable",
+                "observation_date": "2022-01-01",
+                "comparison_date": "",
+                "evidence_source": "expert_review",
+                "source_imagery_date": "2022-01-01",
+                "confidence": "high",
+                "reviewer": "reviewer-a",
+                "evidence": "independent review",
+                "verification_status": "independently_verified",
+                "reviewer_notes": "verified",
+                "geometry": Point(86.0, 21.0),
+            },
+            {
+                "sample_id": "duplicate",
+                "site": "Sukinda",
+                "spatial_partition": "sector-b",
+                "class_name": "stable",
+                "observation_date": "2022-01-01",
+                "comparison_date": "",
+                "evidence_source": "expert_review",
+                "source_imagery_date": "2022-01-01",
+                "confidence": "high",
+                "reviewer": "reviewer-a",
+                "evidence": "independent review",
+                "verification_status": "independently_verified",
+                "reviewer_notes": "verified",
+                "geometry": Point(86.01, 21.01),
+            },
+        ],
+        geometry="geometry",
+        crs="EPSG:4326",
+    )
+    path = tmp_path / "duplicates.geojson"
+    frame.to_file(path, driver="GeoJSON")
+    with pytest.raises(ValueError, match="sample_id"):
+        load_reference_observations(path)

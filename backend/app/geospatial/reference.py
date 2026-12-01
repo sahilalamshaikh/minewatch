@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from typing import Iterable
 
 import geopandas as gpd
 import pandas as pd
@@ -20,26 +19,37 @@ REFERENCE_CLASSES = {
 @dataclass(frozen=True)
 class ReferenceObservation:
     geometry: object
+    sample_id: str
+    site: str
+    spatial_partition: str
     class_name: str
     observation_date: date
-    source: str
-    confidence: str
+    comparison_date: date | None
+    evidence_source: str
+    source_imagery_date: date | None
     reviewer: str
+    confidence: str
+    verification_status: str
     evidence: str
+    reviewer_notes: str
 
 
 def load_reference_observations(path: str | Path) -> gpd.GeoDataFrame:
     frame = gpd.read_file(path)
     required = {
         "sample_id",
+        "site",
         "spatial_partition",
         "class_name",
         "observation_date",
-        "source",
+        "comparison_date",
+        "evidence_source",
+        "source_imagery_date",
         "confidence",
         "reviewer",
         "evidence",
         "verification_status",
+        "reviewer_notes",
     }
     missing = required - set(frame.columns)
     if missing:
@@ -54,6 +64,10 @@ def load_reference_observations(path: str | Path) -> gpd.GeoDataFrame:
 
     frame = frame[frame["class_name"] != "uncertain"].copy()
     frame["observation_date"] = pd.to_datetime(frame["observation_date"], errors="raise").dt.date
+    if "comparison_date" in frame:
+        frame["comparison_date"] = pd.to_datetime(frame["comparison_date"], errors="coerce").dt.date
+    if "source_imagery_date" in frame:
+        frame["source_imagery_date"] = pd.to_datetime(frame["source_imagery_date"], errors="coerce").dt.date
     frame["confidence"] = frame["confidence"].astype(str).str.lower()
     if not set(frame["confidence"]).issubset({"low", "medium", "high"}):
         raise ValueError("Reference confidence must be low, medium or high")

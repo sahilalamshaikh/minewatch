@@ -1,0 +1,20 @@
+{
+  "type": "FeatureCollection",
+  "name": "MineWatch Phase 7B candidate selection status",
+  "crs": {
+    "type": "name",
+    "properties": {"name": "EPSG:4326"}
+  },
+  "features": [],
+  "selection_status": {
+    "noamundi_joda_barbil": "conditional_candidate_not_selected",
+    "korba": "screening_candidate_not_selected",
+    "sukinda": "screening_candidate_not_selected",
+    "final_study_aoi": "not_available"
+  },
+  "rules": [
+    "No feature in this file is a final mine AOI.",
+    "No feature is an official mining lease or permission boundary.",
+    "A final AOI must have approved geometry and source provenance."
+  ]
+}

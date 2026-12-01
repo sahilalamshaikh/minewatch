@@ -79,6 +79,17 @@ Environment observed: Python 3.14.2, Node.js 24.22.2, npm 11.19.1, and Docker Co
 - Added a GIS-compatible empty GeoJSON reference annotation template.
 - Generated [Phase 7A readiness reports](../../reports/phase7a/data_readiness_report.md); Phase 7 safely remains blocked.
 
+## Phase 7B — study AOI and reference-readiness work
+
+- Compared live 2019–2024 Sentinel-1 RTC catalog coverage for all three district-scale candidates.
+- Recorded 1,153 Noamundi–Joda–Barbil, 438 Korba and 664 Sukinda RTC items with VV/VH and orbit metadata.
+- Confirmed that no candidate has a final study AOI or approved permission boundary.
+- Preserved all existing Phase 6B Sentinel-2 outputs and documented that they are reusable only as screening outputs.
+- Expanded the reference schema for observation and comparison dates, evidence, imagery date, verification status and reviewer notes.
+- Added empty GIS-compatible candidate-status and reference-annotation templates.
+- Added 31 passing Phase 7B/focused tests.
+- Phase 7C remains blocked until an approved mine AOI and independently verified reference observations exist.
+
 ## Run instructions
 
 Use the platform-specific instructions in [setup.md](./setup.md). Configure local database credentials in ignored `.env` files before starting the services. No credentials or real mining records should be committed.

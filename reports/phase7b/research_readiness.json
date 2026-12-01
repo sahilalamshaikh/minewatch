@@ -1,0 +1,30 @@
+{
+  "phase": "7B",
+  "final_study_aoi_selected": false,
+  "candidate_status": {
+    "noamundi_joda_barbil": "conditional_candidate",
+    "korba": "screening_candidate",
+    "sukinda": "screening_candidate"
+  },
+  "reference_observation_count": 0,
+  "official_permission_boundary_available": false,
+  "phase6b_grid": {
+    "crs": "EPSG:32645",
+    "resolution_m": 20,
+    "width": 505,
+    "height": 505,
+    "status": "preserved_as_screening_only"
+  },
+  "sentinel1_rtc": {
+    "coverage_investigated": true,
+    "compatible_existing_subset": false
+  },
+  "phase7c_safe_to_resume": false,
+  "blockers": [
+    "Approved mine AOI",
+    "Verified official mining permission geometry",
+    "Independent reference observations",
+    "Spatially disjoint validation partitions",
+    "Compatible Sentinel-1 RTC observations for approved AOI"
+  ]
+}

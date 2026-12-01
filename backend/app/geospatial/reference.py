@@ -31,12 +31,15 @@ class ReferenceObservation:
 def load_reference_observations(path: str | Path) -> gpd.GeoDataFrame:
     frame = gpd.read_file(path)
     required = {
+        "sample_id",
+        "spatial_partition",
         "class_name",
         "observation_date",
         "source",
         "confidence",
         "reviewer",
         "evidence",
+        "verification_status",
     }
     missing = required - set(frame.columns)
     if missing:
@@ -56,4 +59,13 @@ def load_reference_observations(path: str | Path) -> gpd.GeoDataFrame:
         raise ValueError("Reference confidence must be low, medium or high")
     if frame.geometry.is_empty.any() or not frame.geometry.is_valid.all():
         raise ValueError("Reference dataset contains empty or invalid geometry")
+    if frame["sample_id"].isna().any() or frame["sample_id"].duplicated().any():
+        raise ValueError("Reference sample_id values are required and unique")
+    if not set(frame["verification_status"].str.lower()).issubset(
+        {"unverified", "reviewed", "independently_verified"}
+    ):
+        raise ValueError("Unknown reference verification status")
+    frame = frame[
+        frame["verification_status"].str.lower() == "independently_verified"
+    ].copy()
     return frame

@@ -70,6 +70,15 @@ Environment observed: Python 3.14.2, Node.js 24.22.2, npm 11.19.1, and Docker Co
 - No model artifacts, sample counts or accuracy metrics were generated.
 - Complete implementation/blocker documentation is in the [Phase 7 modeling report](./phase7-modeling.md).
 
+## Phase 7A — data readiness recovery
+
+- Reran the live STAC coverage workflow using the project `.venv`; collection searches completed with 0 catalog failures.
+- Verified live asset signing and read access for Sentinel-1 VV and Sentinel-2 B02 items.
+- Confirmed the missing Phase 6 rasters are due to the absence of an approved mine AOI and an executed real-raster acquisition/preprocessing run, not failed STAC collection discovery.
+- Found 0 local Phase 6 rasters and 0 verified reference observations.
+- Added a GIS-compatible empty GeoJSON reference annotation template.
+- Generated [Phase 7A readiness reports](../../reports/phase7a/data_readiness_report.md); Phase 7 safely remains blocked.
+
 ## Run instructions
 
 Use the platform-specific instructions in [setup.md](./setup.md). Configure local database credentials in ignored `.env` files before starting the services. No credentials or real mining records should be committed.

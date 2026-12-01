@@ -75,6 +75,7 @@ def model_status():
             for path in REFERENCE_PATH.iterdir()
             if path.is_file()
             and path.suffix.lower() in {".geojson", ".gpkg", ".shp", ".csv"}
+            and "template" not in path.name.lower()
         ]
         if REFERENCE_PATH.is_dir()
         else []

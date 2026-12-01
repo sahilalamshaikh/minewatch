@@ -51,21 +51,27 @@ def test_reference_loader_excludes_uncertain_samples(tmp_path):
     frame = gpd.GeoDataFrame(
         [
             {
+                "sample_id": "ref-001",
+                "spatial_partition": "mine-a",
                 "class_name": "mining_disturbance",
                 "observation_date": "2020-01-01",
                 "source": "verified-source",
                 "confidence": "high",
                 "reviewer": "reviewer-a",
                 "evidence": "independent interpretation",
+                "verification_status": "independently_verified",
                 "geometry": Point(85.0, 22.0),
             },
             {
+                "sample_id": "ref-002",
+                "spatial_partition": "mine-b",
                 "class_name": "uncertain",
                 "observation_date": "2020-01-01",
                 "source": "verified-source",
                 "confidence": "low",
                 "reviewer": "reviewer-a",
                 "evidence": "insufficient evidence",
+                "verification_status": "reviewed",
                 "geometry": Point(85.1, 22.1),
             },
         ],

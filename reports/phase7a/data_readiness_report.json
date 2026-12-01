@@ -1,0 +1,98 @@
+{
+  "generated_at_utc": "2026-12-01T15:25:58.585009+00:00",
+  "satellite_acquisition": {
+    "coverage_workflow_executable": true,
+    "coverage_failures": [],
+    "collection_metadata": {
+      "sentinel-1-grd": {
+        "status": "available",
+        "title": "Sentinel 1 Level-1 Ground Range Detected (GRD)",
+        "temporal_extent": {
+          "interval": [
+            [
+              "2014-10-10T00:28:21Z",
+              null
+            ]
+          ]
+        },
+        "spatial_extent": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ]
+        }
+      },
+      "sentinel-2-l2a": {
+        "status": "available",
+        "title": "Sentinel-2 Level-2A",
+        "temporal_extent": {
+          "interval": [
+            [
+              "2015-06-27T10:25:31Z",
+              null
+            ]
+          ]
+        },
+        "spatial_extent": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ]
+        }
+      },
+      "landsat-c2-l2": {
+        "status": "available",
+        "title": "Landsat Collection 2 Level-2",
+        "temporal_extent": {
+          "interval": [
+            [
+              "1982-08-22T00:00:00Z",
+              null
+            ]
+          ]
+        },
+        "spatial_extent": {
+          "bbox": [
+            [
+              -180,
+              -90,
+              180,
+              90
+            ]
+          ]
+        }
+      }
+    },
+    "live_asset_read_tested": true,
+    "live_asset_read_result": {
+      "sentinel2": "Successfully read a 16x16 B02 window from Planetary Computer; EPSG:32645, 10980x10980, nodata 0.",
+      "sentinel1": "Successfully read a 16x16 VV window from Planetary Computer; native COG has no direct CRS metadata in the read test."
+    }
+  },
+  "phase6": {
+    "preprocessed_raster_count": 0,
+    "preprocessed_rasters": [],
+    "status": "blocked_at_real_final_aoi_and_acquisition_pipeline"
+  },
+  "reference_data": {
+    "inventory_count": 0,
+    "reference_class_distribution": {},
+    "status": "no_verified_reference_observations_available"
+  },
+  "remaining_blockers": [
+    "approved mine AOI not available",
+    "Phase 6 has no real preprocessed raster products",
+    "independent reference observations not available",
+    "spatial train/validation/test partitions not available",
+    "S1 terrain-corrected and consistent-geometry products not generated"
+  ],
+  "phase7_safe_to_resume": false
+}

@@ -50,6 +50,17 @@ Environment observed: Python 3.14.2, Node.js 24.22.2, npm 11.19.1, and Docker Co
 - Current Python/Pydantic imports work on Linux/Python 3.14. A Windows CPython 3.14 pydantic-core wheel exists, but this workspace has no Windows/WSL shell or `.venv-stac`; the reported WDAC block could not be reproduced and must not be bypassed.
 - Full evidence, counts, source links, AOI/grid decisions and blockers are in the [Phase 5 data-acquisition report](./phase5-data-acquisition.md).
 
+## Phase 6 — preprocessing foundation
+
+- Added Rasterio-based GeoTIFF, index, mask, alignment and DEM terrain primitives.
+- Added STAC asset search/sign/download helpers using Planetary Computer and httpx.
+- Added temporal-window, transparent candidate-rule and threshold-sensitivity functions.
+- Added a versioned JSON processing configuration with a 20 m Sentinel-2 SWIR grid and separate sensor experiment concepts.
+- The processing API reports foundation readiness and explicit blockers; it does not report fabricated data or processing success.
+- No final mine AOI or real satellite raster was available, so no real disturbance rasters or diagnostic graphs were generated.
+- Focused unit/integration tests: **20 passed**.
+- Complete blocker and implementation documentation is in the [Phase 6 preprocessing report](./phase6-preprocessing.md).
+
 ## Run instructions
 
 Use the platform-specific instructions in [setup.md](./setup.md). Configure local database credentials in ignored `.env` files before starting the services. No credentials or real mining records should be committed.

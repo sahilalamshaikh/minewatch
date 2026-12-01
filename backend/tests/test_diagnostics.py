@@ -38,3 +38,26 @@ def test_model_diagnostics_are_honest_without_reference_data(tmp_path, monkeypat
     assert body["supervised_training"] is False
     assert body["reported_metrics"] is None
     assert body["reference_files"] == []
+
+
+def test_phase6b_diagnostics_report_real_execution_without_false_s1_claim(tmp_path, monkeypatch):
+    report_path = tmp_path / "phase6b_diagnostics.json"
+    report_path.write_text(
+        json.dumps(
+            {
+                "status": "executed_real_raster_processing",
+                "generated_at_utc": "2026-12-01T18:00:00Z",
+                "common_grid": {"crs": "EPSG:32645", "resolution_m": 20},
+                "aoi": {"warning": "screening only"},
+                "sentinel1_rtc": {"available": False},
+            }
+        )
+    )
+    monkeypatch.setattr(diagnostics, "PHASE6B_REPORT_PATH", report_path)
+
+    response = TestClient(app).get("/api/v1/diagnostics/phase6b")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["real_raster_outputs"] is True
+    assert body["sentinel2"] == "executed"
+    assert body["sentinel1_rtc"] is False

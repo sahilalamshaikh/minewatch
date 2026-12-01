@@ -103,3 +103,21 @@ The tests cover:
 6. Produce and verify GeoTIFFs and real diagnostics.
 
 No final model-performance claims are made.
+
+## Phase 6B real-raster recovery
+
+The real-data recovery pipeline is implemented at `scripts/phase6b_real_preprocessing.py`.
+
+An executed 2024 January/December 505 x 505 pixel test on a 5 km derived subset of the Noamundi–Joda–Barbil administrative screening geometry produced real Sentinel-2 Level-2A products on a 20 m EPSG:32645 grid:
+
+- B02, B03, B04, B08, B11 and B12 surface-reflectance rasters.
+- Before/after NDVI and BSI rasters.
+- After-minus-before NDVI and BSI change rasters.
+- NDVI before/after visualization.
+- Raster inventory and processing diagnostics.
+
+The before and after scenes are `S2A_MSIL2A_20240102T045211_R076_T45QUE_20240102T084124` and `S2A_MSIL2A_20241227T045221_R076_T45QUE_20241227T083652`. Both raster footprints fully covered the target grid. Sentinel-2 SCL was used to mask excluded classes. The target contains 255,025 pixels; 196,042 remained valid for indices and change products.
+
+Sentinel-1 RTC was not generated for this target. The inspected descending relative-orbit 48 RTC VV/VH footprints did not cover the target grid, so the pipeline recorded the branch as unavailable rather than generating unregistered or empty outputs.
+
+This is not a mine-AOI product. The geometry remains an administrative district-derived 5 km screening subset, not verified mining or lease geometry.

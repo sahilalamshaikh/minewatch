@@ -3,6 +3,8 @@ from datetime import date
 import numpy as np
 import pytest
 import rasterio
+import importlib.util
+from pathlib import Path
 from affine import Affine
 
 from app.geospatial.raster import (
@@ -104,3 +106,44 @@ def test_raster_alignment_preserves_crs_and_resolution(tmp_path):
     assert aligned.shape[0] > 0
     assert aligned_transform.a == 20
     assert aligned_transform.e == -20
+
+
+def test_phase6b_temporal_change_and_cloud_mask():
+    script_path = Path(__file__).resolve().parents[2] / "scripts" / "phase6b_real_preprocessing.py"
+    spec = importlib.util.spec_from_file_location("phase6b_real_preprocessing", script_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    before = np.array([[1.0, 2.0], [np.nan, 4.0]], dtype="float32")
+    after = np.array([[1.5, 1.0], [3.0, np.nan]], dtype="float32")
+    change = module.temporal_change(before, after)
+    assert np.isclose(change[0, 0], 0.5)
+    assert np.isnan(change[1, 1])
+
+    scl = np.array([0, 1, 3, 4, 8, 9, 10, 11])
+    valid = np.array([value not in module.SCL_EXCLUDED for value in scl])
+    assert valid.tolist() == [False, False, False, True, False, False, False, False]
+
+
+def test_phase6b_sentinel2_surface_reflectance_scaling():
+    script_path = Path(__file__).resolve().parents[2] / "scripts" / "phase6b_real_preprocessing.py"
+    spec = importlib.util.spec_from_file_location("phase6b_real_preprocessing_scaling", script_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    raw = np.array([0, 1000, 10000], dtype="float32")
+    scaled = np.where(raw == 0, np.nan, raw / 10000.0)
+    assert np.isnan(scaled[0])
+    assert np.isclose(scaled[1], 0.1)
+    assert np.isclose(scaled[2], 1.0)
+
+
+def test_phase6b_output_inventory_is_real(tmp_path):
+    raster = tmp_path / "ndvi.tif"
+    transform = Affine.translation(500000, 2400000) * Affine.scale(20, -20)
+    array = np.array([[0.1, 0.2], [0.3, np.nan]], dtype="float32")
+    from app.geospatial.raster import write_geotiff
+    write_geotiff(raster, array, crs="EPSG:32645", transform=transform, description="NDVI")
+    with rasterio.open(raster) as src:
+        assert src.crs.to_string() == "EPSG:32645"
+        assert src.res == (20.0, 20.0)

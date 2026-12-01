@@ -8,6 +8,7 @@ from app.satellite.gee import configuration_status
 router = APIRouter(prefix="/diagnostics", tags=["data diagnostics"])
 REPORT_PATH = Path(__file__).resolve().parents[4] / "reports" / "coverage_summary.json"
 PROCESSING_CONFIG_PATH = Path(__file__).resolve().parents[4] / "config" / "phase6-processing.json"
+PHASE6B_REPORT_PATH = Path(__file__).resolve().parents[4] / "data" / "processed" / "phase6b" / "phase6b_diagnostics.json"
 MODEL_CONFIG_PATH = Path(__file__).resolve().parents[4] / "config" / "phase7-modeling.json"
 REFERENCE_PATH = Path(__file__).resolve().parents[4] / "data" / "validation"
 
@@ -60,6 +61,28 @@ def processing_status():
             "sentinel1_only": "not_ready",
             "combined": "not_ready",
         },
+    }
+
+
+@router.get("/phase6b")
+def phase6b_status():
+    if not PHASE6B_REPORT_PATH.is_file():
+        return {
+            "status": "not_executed",
+            "real_raster_outputs": False,
+            "sentinel2": "not_available",
+            "sentinel1_rtc": "not_available",
+        }
+    with PHASE6B_REPORT_PATH.open(encoding="utf-8") as file:
+        report = json.load(file)
+    return {
+        "status": report.get("status"),
+        "real_raster_outputs": True,
+        "sentinel2": "executed",
+        "sentinel1_rtc": report.get("sentinel1_rtc", {}).get("available", False),
+        "common_grid": report.get("common_grid"),
+        "aoi_warning": report.get("aoi", {}).get("warning"),
+        "generated_at_utc": report.get("generated_at_utc"),
     }
 
 
